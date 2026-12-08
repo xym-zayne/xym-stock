@@ -253,7 +253,7 @@ const TXT = {
         meAuto:'Opens by itself on the dates in the MonthEndDates tab.', total:'Total', making:'Making Excel file…',
         download:'Download Excel', openSheet:'Open in Google Sheets', started:'Month-end started', closedMsg:'Month-end closed',
         sumTitle:'Month-End Summary', sumText:(d,n)=>`${d}/${n} lines counted · value = qty × unit price`, closeConfirm:'Close month-end? Staff go back to the daily count.',
-        order:'Order', orderTitle:'Supplier Order', bsdOff:'BSD off day tomorrow (新⇒休息)', jjHas:'Jinjang has', jjNotToday:'Jinjang not counted today', jjNotList:'not on the Jinjang count list', jjNoLv:'no Jinjang level yet', jjLvLink:'Jinjang levels', jjLvTitle:n=>`${n} – Jinjang levels`, jjLvNote:'Jinjang orders by itself from these levels and the Jinjang count.', lvOff:'Fill up to – day before the supplier is off', jjLbl:'Jinjang', bsdLbl:'BSD', toJJ:'To Jinjang', toBSD:'To BSD', toBoth:'To Jinjang + BSD', sendWa2:'WhatsApp (2nd no.)', delivery:d=>`For delivery tomorrow (${d})`, offTmr:(n,d)=>`${n} is off tomorrow (${d}) – no order today`,
+        order:'Order', orderTitle:'Supplier Order', bsdOff:'BSD off day tomorrow (新⇒休息)', jjOff:'Jinjang off day tomorrow (旧⇒休息)', jjHas:'Jinjang has', jjNotToday:'Jinjang not counted today', jjNotList:'not on the Jinjang count list', jjNoLv:'no Jinjang level yet', jjLvLink:'Jinjang levels', jjLvTitle:n=>`${n} – Jinjang levels`, jjLvNote:'Jinjang orders by itself from these levels and the Jinjang count.', lvOff:'Fill up to – day before the supplier is off', jjLbl:'Jinjang', bsdLbl:'BSD', toJJ:'To Jinjang', toBSD:'To BSD', toBoth:'To Jinjang + BSD', sendWa2:'WhatsApp (2nd no.)', delivery:d=>`For delivery tomorrow (${d})`, offTmr:(n,d)=>`${n} is off tomorrow (${d}) – no order today`,
         beforeOff:'Day before their off day – stock up to the higher par', fillOff:(n,u)=>`fill up to ${n} ${u} (before off day)`, onHand:'on hand', par:'par', notToday:d=>`⚠ not counted today${d?' (last '+d+')':''}`,
         countedToday:'counted today', underMin:(t,m)=>`⚠ Total ${t} – under minimum order ${m}, supplier may not deliver`,
         sendWa:'Send on WhatsApp', sendTo:n=>`Send to ${n}`, xtraMeta:'Jinjang · when needed', setsLbl:'Jinjang cooking:', setHint:(n,q,u)=>`${n} batch ${q} ${u}`, copy:'Copy message', copied:'Copied', orderedToday:'✓ Ordered today', markOrdered:'Mark as ordered', noWa:'No WhatsApp for this supplier – tell them the list above (in person / by phone), then tap Mark as ordered.', recorded:'Order recorded', noOrder:'Nothing to order', belowMinShort:(n,m)=>`only ${n} needed, under minimum ${m}`, idleTitle:'No order needed today', enough:'stock enough', nothingToday:'Nothing to order today ✓', tapOpen:'tap to order by hand', closeCard:'close', belowMin:(n,m)=>`No order today – only ${n} needed, under minimum ${m}`, noSup:'No supplier items set up yet' },
@@ -275,7 +275,7 @@ const TXT = {
         meAuto:'到了 MonthEndDates 里的日期会自动开始。', total:'总计', making:'正在生成 Excel…',
         download:'下载 Excel', openSheet:'用 Google Sheets 打开', started:'月底盘点已开始', closedMsg:'月底盘点已结束',
         sumTitle:'月底总结', sumText:(d,n)=>`已点 ${d}/${n} 行 · 价值 = 数量 × 单价`, closeConfirm:'结束月底盘点？员工会回到每日盘点。',
-        order:'订货', orderTitle:'供应商订货', bsdOff:'BSD 明天休息（新⇒休息）', jjHas:'增江现有', jjNotToday:'增江今天还没点', jjNotList:'不在增江盘点表', jjNoLv:'增江还没设定数量', jjLvLink:'增江设定', jjLvTitle:n=>`${n} – 增江设定数量`, jjLvNote:'增江的订货数量会按这些设定和增江的盘点自己算。', lvOff:'补到 – 供应商休息日的前一天', jjLbl:'增江', bsdLbl:'BSD', toJJ:'送增江', toBSD:'送 BSD', toBoth:'送增江 + BSD', sendWa2:'WhatsApp（第二个号码）', delivery:d=>`明天送货（${d}）`, offTmr:(n,d)=>`${n} 明天休息（${d}）– 今天不用订`,
+        order:'订货', orderTitle:'供应商订货', bsdOff:'BSD 明天休息（新⇒休息）', jjOff:'增江 明天休息（旧⇒休息）', jjHas:'增江现有', jjNotToday:'增江今天还没点', jjNotList:'不在增江盘点表', jjNoLv:'增江还没设定数量', jjLvLink:'增江设定', jjLvTitle:n=>`${n} – 增江设定数量`, jjLvNote:'增江的订货数量会按这些设定和增江的盘点自己算。', lvOff:'补到 – 供应商休息日的前一天', jjLbl:'增江', bsdLbl:'BSD', toJJ:'送增江', toBSD:'送 BSD', toBoth:'送增江 + BSD', sendWa2:'WhatsApp（第二个号码）', delivery:d=>`明天送货（${d}）`, offTmr:(n,d)=>`${n} 明天休息（${d}）– 今天不用订`,
         beforeOff:'明天之后是休息日 – 订到较高的库存量', fillOff:(n,u)=>`补到 ${n} ${u}（休息日前）`, onHand:'现有', par:'标准量', notToday:d=>`⚠ 今天还没点${d?'（上次 '+d+'）':''}`,
         countedToday:'今天已点', underMin:(t,m)=>`⚠ 总数 ${t} – 少于最低订量 ${m}，供应商可能不送`,
         sendWa:'用 WhatsApp 发送', sendTo:n=>`发给 ${n}`, xtraMeta:'增江 · 需要时才订', setsLbl:'增江要煮：', setHint:(n,q,u)=>`${n}一批 ${q} ${u}`, copy:'复制讯息', copied:'已复制', orderedToday:'✓ 今天已订', markOrdered:'标记为已订', noWa:'这个供应商没有 WhatsApp – 当面或打电话告诉他上面的清单，然后点「标记为已订」。', recorded:'订单已记录', noOrder:'不需要订', belowMinShort:(n,m)=>`只需要 ${n}，少于最低订量 ${m}`, idleTitle:'今天不用订', enough:'库存足够', nothingToday:'今天没有要订的 ✓', tapOpen:'点击可手动订货', closeCard:'关闭', belowMin:(n,m)=>`今天不用订 – 只需要 ${n}，少于最低订量 ${m}`, noSup:'还没有设定供应商货品' }
@@ -832,12 +832,13 @@ function orderMsg(s){
   }
   const one = s.lines.length === 1, un = l => l.oUnit || zu(l.uom), w = l => one ? '' : (l.word || '');
   const off = !!(OD && OD.bsdOff), cap = s.lines.some(l => l.deliv !== 'JJ');   // BSD off day → 新⇒休息
-  const jjI = s.lines.filter(l => Number(l.jj) > 0), bsI = off ? [] : s.lines.filter(l => Number(l.qty) > 0);
-  if (!jjI.length && !bsI.length && !(off && cap)) return '暂停一天';
+  const offJ = !!(OD && OD.jjOff), capJ = s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD');   // v127: Jinjang off day → 旧⇒休息
+  const jjI = offJ ? [] : s.lines.filter(l => Number(l.jj) > 0), bsI = off ? [] : s.lines.filter(l => Number(l.qty) > 0);
+  if (!jjI.length && !bsI.length && !(off && cap) && !(offJ && capJ)) return '暂停一天';
   const last = s.lastBsd || {}, same = ZHAOJIU.includes(s.id) && bsI.length && bsI.length === Object.keys(last).length && bsI.every(l => Number(last[l.id]) === Number(l.qty));   // 新⇒照旧 = same as BSD's previous order (Kim Sui only – BSD always orders the same there)
   if (s.style === 'block') {   // vege: Jinjang lines, then a 新店 block for BSD
     const ln = (l, q) => `${w(l)}⇒${nf(q)}${un(l)}`;
-    return [...jjI.map(l => ln(l, l.jj)), ...(off && cap ? ['新店⇒休息'] : bsI.length ? ['新店', ...(same ? ['照旧'] : bsI.map(l => ln(l, l.qty)))] : [])].join('\n');
+    return [...(offJ && capJ ? ['旧店⇒休息'] : jjI.map(l => ln(l, l.jj))), ...(off && cap ? ['新店⇒休息'] : bsI.length ? ['新店', ...(same ? ['照旧'] : bsI.map(l => ln(l, l.qty)))] : [])].join('\n');
   }
   if (s.style === 'oldnew') {   // 旧⇒… / 新⇒… (新⇒休息 on BSD off day, 新⇒照旧 Kim Sui only)
     // v106: Jinjang tauge is written in the vendor's bags (2 kg / 3 kg): 5 kg → "豆芽2kg 3kg各一份"
@@ -847,16 +848,16 @@ function orderMsg(s){
     const own = jjI.filter(l => l.src === 'BSD'), norm = jjI.filter(l => l.src !== 'BSD');   // 油⇒6kg 板油切小塊 = its own line (for Jinjang, from BSD's pork-lard stock)
     const a = norm.map(l => it(l, l.jj, true)).join(' '), b = bsI.map(l => it(l, l.qty)).join(' ');
     const out = own.map(l => `${l.word}⇒${nf(l.jj)}${un(l)}${l.note ? ' ' + l.note : ''}`);
-    if (a) out.push('旧⇒' + a); else if (b && !(cap && off) && s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD')) out.push('旧⇒暂停');   // Jinjang needs nothing but BSD orders
+    if (offJ && capJ) out.push('旧⇒休息'); else if (a) out.push('旧⇒' + a); else if (b && !(cap && off) && s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD')) out.push('旧⇒暂停');   // Jinjang needs nothing but BSD orders
     if (cap && off) out.push('新⇒休息'); else if (b) out.push('新⇒' + (same ? '照旧' : b));
     return out.join('\n');
   }
-  const rows = s.lines.map(l => { const j = Number(l.jj) || 0, b = Number(l.qty) || 0, u = un(l);
+  const rows = s.lines.map(l => { const j = offJ ? 0 : Number(l.jj) || 0, b = off ? 0 : Number(l.qty) || 0, u = un(l);
     const p = [j > 0 ? `Jinjang ${nf(j)}${u}` : '', b > 0 ? `BSD ${nf(b)}${u}` : ''].filter(Boolean).join(' / ');
     return p ? `${l.word} ${p}` : ''; }).filter(Boolean);
   return [(s.prefix || '').replace(/[：:]?$/, '：'), ...rows, s.suffix].filter(Boolean).join('\n');
 }
-const supTotal = s => s.lines.reduce((a, l) => a + (OD && OD.bsdOff ? 0 : Number(l.qty) || 0) + (Number(l.jj) || 0), 0) + (OD && OD.bsdOff && s.lines.some(l => l.deliv !== 'JJ') ? 0.001 : 0);
+const supTotal = s => s.lines.reduce((a, l) => a + (OD && OD.bsdOff ? 0 : Number(l.qty) || 0) + (OD && OD.jjOff ? 0 : Number(l.jj) || 0), 0) + (OD && OD.bsdOff && s.lines.some(l => l.deliv !== 'JJ') ? 0.001 : 0) + (OD && OD.jjOff && s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD') ? 0.001 : 0);
 function waLink(s, n){ return 'https:\/\/wa.me/' + (n === 2 ? s.wa2 : s.wa) + '?text=' + encodeURIComponent(orderMsg(s)); }
 function renderOrders(){
   $('#app').innerHTML = `
@@ -873,7 +874,7 @@ function drawOrders(){
   const cards = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? card(s, si) : '').join('');
   const idle = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? '' :
     `<div class="it" onclick="openSup(${si})"><b>${esc(s.name)}</b> – ${esc(s.offTomorrow ? T('offTmr', s.name, OD.tomorrow.label) : s.belowMin ? T('belowMinShort', s.need, s.minOrder) : T('enough'))} <span class="sub">· ${T('tapOpen')}</span>${setChips(s) ? `<div style="margin-top:4px">${setChips(s)}</div>` : ''}</div>`).join('');
-  $('#body').innerHTML = `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0"><input type="checkbox" ${OD.bsdOff ? 'checked' : ''} onchange="OD.bsdOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('bsdOff')}</label>` + (cards || `<div class="empty">${T('nothingToday')}</div>`) +
+  $('#body').innerHTML = `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0"><input type="checkbox" ${OD.bsdOff ? 'checked' : ''} onchange="OD.bsdOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('bsdOff')}</label><label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:6px 14px 0"><input type="checkbox" ${OD.jjOff ? 'checked' : ''} onchange="OD.jjOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('jjOff')}</label>` + (cards || `<div class="empty">${T('nothingToday')}</div>`) +
     (idle ? `<div class="idle"><div style="margin-bottom:4px">${T('idleTitle')}</div>${idle}</div>` : '');
   // v123: the message and the send buttons update while typing (no redraw, so the first tap on Send works)
   document.querySelectorAll('#body .qty').forEach(inp => { const up = e => {
@@ -978,13 +979,13 @@ function copyMsg(si){
 }
 function recordOrder(si){
   const s = OD.suppliers[si];
-  const off = !!OD.bsdOff, lines = s.lines.filter(l => (!off && Number(l.qty) > 0) || Number(l.jj) > 0).map(l => ({ id:l.id, qty: off ? 0 : Number(l.qty) || 0, jj: Number(l.jj) || 0, unit: l.oUnit || l.uom, per: l.oPer || 1 }));
+  const off = !!OD.bsdOff, offJ = !!OD.jjOff, lines = s.lines.filter(l => (!off && Number(l.qty) > 0) || (!offJ && Number(l.jj) > 0)).map(l => ({ id:l.id, qty: off ? 0 : Number(l.qty) || 0, jj: offJ ? 0 : Number(l.jj) || 0, unit: l.oUnit || l.uom, per: l.oPer || 1 }));
   if (!lines.length || s.offTomorrow) return;
   call('saveOrder', PIN, s.id, lines, orderMsg(s)).then(() => { s.orderedToday = true; toast(T('recorded')); drawOrders(); }).catch(e => toast(String(e.message||e)));
 }
 
 // ================= Jinjang ⇄ BSD Deliveries =================
-Object.assign(TXT.en, { deliv:'Deliveries', delivTitle:'Deliveries', newOrder:'+ Request from Jinjang', editDO:'✏️ Edit', saveEdit:'Save changes', editHint:'Change what was sent, add missed items (+ Add item), or set 0 to take an item out. Only until it is received.', editOk:id=>`${id} updated ✓`, selfNote:'Self order – noodle vendor', selfMade:id=>`Noodles → self order ${id}`, dSelf:'Noodle vendor → BSD (self order)', rqJB:'BSD request (Jinjang → BSD)', rqBJ:'Jinjang request (BSD → Jinjang)', sDone:'Made into DO', newSend:'+ Send / return to Jinjang', newReq:'+ Request from BSD', newJJSend:'🚚 + Send to BSD', jjSendT:'Send to BSD', submitJJSend:'Mark as sent to BSD', jjSendOpen:'BSD has an open order – open it under “To send” and add extra items there.',
+Object.assign(TXT.en, { deliv:'Deliveries', delivTitle:'Deliveries', newOrder:'+ Request from Jinjang', editDO:'✏️ Edit', saveEdit:'Save changes', editHint:'Change what was sent, add missed items (+ Add item), or set 0 to take an item out. Only until it is received.', editOk:id=>`${id} updated ✓`, selfNote:'Self order – noodle vendor', ndVendor:'🍜 Noodle vendor delivered these noodles to BSD (Jinjang pays) – not a request to Jinjang', selfMade:id=>`Noodles → self order ${id}`, dSelf:'Noodle vendor → BSD (self order)', rqJB:'BSD request (Jinjang → BSD)', rqBJ:'Jinjang request (BSD → Jinjang)', sDone:'Made into DO', newSend:'+ Send / return to Jinjang', newReq:'+ Request from BSD', newJJSend:'🚚 + Send to BSD', jjSendT:'Send to BSD', submitJJSend:'Mark as sent to BSD', jjSendOpen:'BSD has an open order – open it under “To send” and add extra items there.',
   dJB:'Jinjang → BSD', dBJ:'BSD → Jinjang', sRequested:'Waiting to send', sSent:'On the way', sReceived:'Received', sAuto:'Received (sent = received)', arrived:'Arrived from Jinjang (sent = received)', wrongBtn:'⚠ Something wrong', repHint:'Change the number to what really came (not came = 0), and/or write what is wrong.', repRem:'What is wrong? (optional)', repSend:'Send report', repOk:'Reported ✓ – owner and Jinjang will see it', repNone:'Nothing changed – change a number or write what is wrong', probT:'⚠ BSD reported a problem', ackBtn:'Checked ✓', jbAsk:'Only if something is wrong: tap ⚠ Something wrong in the app', sCancelled:'Cancelled',
   toSend:'To send', toRecv:'To receive', waiting:'Waiting for the other side', done:'Done (last 14 days)', nothing:'Nothing here yet',
   items:n=>`${n} item${n===1?'':'s'}`, by:'by', back:'‹ Back', addItem:'+ Add item', pickTitle:'Add item', note:'Note (optional)',
@@ -994,7 +995,7 @@ Object.assign(TXT.en, { deliv:'Deliveries', delivTitle:'Deliveries', newOrder:'+
   newOrderT:'Request from Jinjang', newSendT:'Send / return to Jinjang', newReqT:'Request from BSD', addSome:'Add at least one item',
   statement:'Statement', thisMonth:'This month', lastMonth:'Last month', stJB:'Jinjang → BSD', stBJ:'BSD → Jinjang (credit)', stNet:'BSD pays Jinjang',
   stNone:'No received deliveries this month', working:'Working…', sentAt:'Sent', tellJJ:'Tell Jinjang on WhatsApp', tellBSD:'Tell BSD on WhatsApp', pickChat:'WhatsApp opens – pick the Jinjang / BSD chat or group, then Send.', skip:'Skip', minRule:(m,q,u)=>`${m} or less → order ${q} ${u}`, jjDecide:'Jinjang decides how much', jjShort:'Jinjang', needQty:n=>`Type how many bags/boxes for ${n}`, notCounted:'not counted', need:'need', weighed:'weigh & type total kg', weighHint:'Weighed items: type how many bags/boxes AND the total kg', needKg:n=>`Type the total kg for ${n}`, remove:'remove', blankHint:'Blank = Jinjang decides how much · 0 = not needed', jjPh:'Jinjang', jjAsk:'Count saved ✓ Order from Jinjang now?', jjGo:'Order from Jinjang →', later:'Later', jjPrep:'Getting today\'s count…', shortT:'Not enough stock', shortTx:'', shortL:(a,b,u)=>`${b} / ${a} ${u}`, viewOnly:'View only', menuT:'More', noodleFri:'Friday – goes in BSD self order (noodle vendor comes to BSD)', meFill:'from month-end count', noteBtn:'Note', noteOld:'Grey = not counted today (last count shown)', meEst:'≈ from month-end kg', pushT:'Notifications', pushOnL:'On', pushOffL:'Off', pushTestL:'Send a test notification', pushSent:'Test sent ✓ – it should pop up in a few seconds', pushOnOk:'Notifications on ✓', pushOffOk:'Notifications off', pushDenied:'Notifications are blocked – allow them for this app in the phone settings', pushNo:'This phone / browser cannot get notifications', pushIos:'iPhone: tap Share → Add to Home Screen, open the app from the Home Screen, then turn on', pushFail:'Could not turn on –', jjTab:'Jinjang', jjCountT:'Jinjang count', ordered:'Ordered', onWay:'On the way', jjNoStock:'Jinjang no stock', tkCnt:'Counted today', tkLow:'Low – not ordered', tkRcv:'Received', dlogT:'Daily count records', dlogNone:'No daily counts saved for this day.', refreshed:'Updated ✓', backExit:'Press Back again to close the app', usageT:'Usage report', lastNd:d=>`${d} days`, uWd:'Avg per day', uSat:'Saturday', uTot:(t,u,n)=>`total ${t} ${u} in ${n} day${n===1?'':'s'}`, uNone:'No usage yet – it fills up as daily counts and −1 taps come in.', uHelp:'Daily items: yesterday\'s count + received − today\'s count. Stock items: −1 taps.', uSince:d=>`Daily history starts ${d}.`, ordAskT:'Order from Jinjang?', ordAskNone:'Nothing low – you can still add items on the next page.', ordGo:'Continue →', tapShow:'tap to show', tapHide:'tap to hide', nothingNeed:'Nothing needed – stock is enough ✓ Tap + Add item to order something.', shortYes:'Send – rest later', shortNo:'Send – no need', saving:'saving…', retrying:'⏳ Server busy – trying again…', offlineWait:'⏳ No signal – will save when back online', sOrdered:'Requested ✓ – waiting for the other side to make the DO and send', notSaved:'⚠ Not saved – please try again.', idChanged:(a,b)=>`Order number is ${b} (not ${a})` });
-Object.assign(TXT.zh, { deliv:'送货', delivTitle:'增江 ⇄ BSD 送货', newOrder:'+ 向增江要货', editDO:'✏️ 修改', saveEdit:'保存修改', editHint:'改发出的数量、加漏掉的货（+ 加货品），或填 0 拿掉。对方收货前才可以改。', editOk:id=>`${id} 已修改 ✓`, selfNote:'自订 – 面佬', selfMade:id=>`面 → 自订单 ${id}`, dSelf:'面佬 → BSD（自订）', rqJB:'BSD 要货单（增江 → BSD）', rqBJ:'增江要货单（BSD → 增江）', sDone:'已开单', newSend:'+ 送回 / 退货给增江', newReq:'+ 向 BSD 要货', newJJSend:'🚚 + 送货去 BSD', jjSendT:'送货去 BSD', submitJJSend:'确认已发去 BSD', jjSendOpen:'BSD 有订单还没发 – 请在「要发货」里打开那张单，在那里加货品。',
+Object.assign(TXT.zh, { deliv:'送货', delivTitle:'增江 ⇄ BSD 送货', newOrder:'+ 向增江要货', editDO:'✏️ 修改', saveEdit:'保存修改', editHint:'改发出的数量、加漏掉的货（+ 加货品），或填 0 拿掉。对方收货前才可以改。', editOk:id=>`${id} 已修改 ✓`, selfNote:'自订 – 面佬', ndVendor:'🍜 面佬已直接送到 BSD（增江付钱）– 不是向增江要货', selfMade:id=>`面 → 自订单 ${id}`, dSelf:'面佬 → BSD（自订）', rqJB:'BSD 要货单（增江 → BSD）', rqBJ:'增江要货单（BSD → 增江）', sDone:'已开单', newSend:'+ 送回 / 退货给增江', newReq:'+ 向 BSD 要货', newJJSend:'🚚 + 送货去 BSD', jjSendT:'送货去 BSD', submitJJSend:'确认已发去 BSD', jjSendOpen:'BSD 有订单还没发 – 请在「要发货」里打开那张单，在那里加货品。',
   dJB:'增江 → BSD', dBJ:'BSD → 增江', sRequested:'等待发货', sSent:'已发出', sReceived:'已收到', sAuto:'已收到（发出=收到）', arrived:'增江送来的货（发出 = 收到）', wrongBtn:'⚠ 有问题', repHint:'把数量改成真正收到的（没收到 = 0），或写明什么问题。', repRem:'什么问题？（可不填）', repSend:'送出报告', repOk:'已报告 ✓ – 老板和增江会看到', repNone:'没有改 – 请改数量或写明问题', probT:'⚠ BSD 报告有问题', ackBtn:'已查看 ✓', jbAsk:'有问题才在 app 里按 ⚠ 有问题', sCancelled:'已取消',
   toSend:'要发货', toRecv:'要收货', waiting:'等对方处理', done:'已完成（14天内）', nothing:'暂时没有',
   items:n=>`${n} 项`, by:'由', back:'‹ 返回', addItem:'+ 加货品', pickTitle:'加货品', note:'备注（可不填）',
@@ -1089,7 +1090,7 @@ const bad = v => v !== '' && v !== undefined && isNaN(Number(v));
 // ---------- New order / request / send ----------
 // auto = true: filled from today's counts (after the daily count / Stock-tab Order). The Deliveries-tab button starts blank.
 function newDO(mode, auto){
-  DVIEW = { kind:'new', mode, auto: !!auto }; DNOTE = '';
+  DVIEW = { kind:'new', mode, auto: !!auto }; DNOTE = ''; NDV = null;
   DLINES = mode === 'order' && auto ? DV.items.filter(i => i.dj || ((i.stock || i.jj) && (i.stock || nz(i.min) || nz(i.smin) || nz(i.par)) && needOf(i) > 0))   /* only items Jinjang supplies (TransferItems / Stock tab) – not Soya, Sugar Cane etc. from other suppliers */.map(i => newLine(i, true, true)).filter(l => l.qty !== '0') : [];   /* nothing needed (0) → not shown */   // + Stock-tab items marked 'running low' (ReorderQty, else Jinjang decides)   // Jinjang items Kitchen counts daily + low items with a fixed reorder rule (Garlic, Cili Padi)
   if (DVIEW.auto) { const oo = openOrd(); DLINES = DLINES.map(l => { const x = oo[l.id]; if (openQ(x) && l.qty !== '' && !isNaN(Number(l.qty))) l.qty = String(Math.max(0, Math.ceil(Number(l.qty) - openQ(x)))); return l; }).filter(l => l.qty !== '0'); }   // already ordered → not again
   renderDeliv(); window.scrollTo(0, 0);
@@ -1127,7 +1128,7 @@ function renderNew(){
   const m = DVIEW.mode, title = T(m==='order'?'newOrderT':m==='request'?'newReqT':m==='jjsend'?'jjSendT':'newSendT'), withKg = m === 'send' || m === 'jjsend';
   $('#app').innerHTML = dHeader(title) +
     `<div class="dbtns"><button class="btn ghost" onclick="DVIEW=null;renderDeliv()">${T('back')}</button><button class="btn ghost" onclick="openPick()">${T('addItem')}</button></div>
-    ${withKg && DLINES.some(l => l.wt) ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('weighHint')}</b></div>` : ''}${m==='order' ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('blankHint')}</b></div>` : ''}
+    ${withKg && DLINES.some(l => l.wt) ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('weighHint')}</b></div>` : ''}${m==='order' ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('blankHint')}</b></div>` : ''}${m==='order' && DLINES.some(l => isNdl(l.id)) ? `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0;color:var(--brand)"><input type="checkbox" ${ndOn() ? 'checked' : ''} onchange="NDV=this.checked"> <b>${T('ndVendor')}</b></label>` : ''}
     <div class="list" style="margin-top:10px">${DLINES.map((l, k) => `${many && (k === 0 || lineGrp(DLINES[k-1].id) !== lineGrp(l.id)) ? `<div class="lgh">${esc(grpLabel(lineGrp(l.id), LANG === 'zh'))}</div>` : ''}<div class="row"><div class="info"><div class="name">${lineName(l)}</div>
       <div class="meta">${m==='order' ? stockInfo(l.info) : (l.wt ? T('weighed') : esc(l.unit))}${m!=='order' || !DV.items.find(i => i.id===l.id && i.def) ? ` · <a href="#" onclick="DLINES.splice(${k},1);renderNew();return false">${T('remove')}</a>` : ''}</div></div>
       <div class="qins">${qtyBox(`data-k="${k}" data-f="qty"`, l.unit, l.qty, m==='order' ? T('jjPh') : '')}${withKg && l.wt ? kgBox(`data-k="${k}" data-f="kg"`, l.kg) : ''}</div></div>`).join('') || `<div class="empty">${T(m==='order' && DVIEW.auto ? 'nothingNeed' : 'addSome')}</div>`}</div>
@@ -1150,7 +1151,7 @@ async function submitNew(){
   // shows at once (number guessed = next number); the server saves in the background
   const mode = DVIEW.mode, note = DNOTE.trim(), keep = DLINES, u = curUser();
   // Noodle day (Friday): noodles in BSD's request become BSD's own self order (vendor drops at BSD, Jinjang pays) – Jinjang does not see it
-  const isNd = x => { const i = DV.items.find(y => y.id === x.id); return mode === 'order' && noNoodleDay() && i && (i.sg === 'Noodle' || i.grp === 'Noodle'); };
+  const isNd = x => { const i = DV.items.find(y => y.id === x.id); return mode === 'order' && ndOn() && i && (i.sg === 'Noodle' || i.grp === 'Noodle'); };   // v128: tick on the order screen, any day
   const selfL = send.filter(x => isNd(x) && Number(x.qty) > 0), restL = send.filter(x => !(isNd(x) && Number(x.qty) > 0));
   const mk = (md, lines) => {
     const sent = md === 'send' || md === 'jjsend' || md === 'self', id = nextLocalId(md === 'order' || md === 'request' ? 'RQ' : 'DO'), now = hhmm();
@@ -1779,7 +1780,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v125';
+const APP_V = 'v128';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
@@ -1911,6 +1912,9 @@ const SGROUPS = ['Jinjang', 'Noodle'];   // pages. The Jinjang page shows 2 sect
 const grpOf = i => i.grp === 'Noodle' ? 'Noodle' : i.grp === 'Bought' ? 'Bought' : 'Jinjang';
 // Noodle order window: Friday 06:00 → Saturday 13:00 (Zayne 14 Nov: the noodle order can be made up to Saturday 1 pm) – the noodle supplier comes to BSD → noodles become BSD's own self order
 const noNoodleDay = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return (d.getDay() === 5 && h >= 6) || (d.getDay() === 6 && h < 22); };   // v125: window now Fri 06:00 → Sat 22:00 (Zayne 28/11: vendor sometimes comes late)
+let NDV = null;   // v128: noodle vendor came to BSD – any day (null = Fri 06:00–Sat 22:00 default)
+const ndOn = () => NDV === null ? noNoodleDay() : NDV;
+const isNdl = id => { const i = DV && DV.items ? DV.items.find(y => y.id === id) : null; return !!i && (i.sg === 'Noodle' || i.grp === 'Noodle'); };
 const skipNoodle = i => noNoodleDay() && (i.grp === 'Noodle' || i.sg === 'Noodle');
 const pageOf = i => grpOf(i) === 'Noodle' ? 'Noodle' : 'Jinjang';
 let ADDG = 'Jinjang';   // + Add item on the Jinjang page: into Jinjang-made or Bought-in
