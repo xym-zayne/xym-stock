@@ -253,7 +253,7 @@ const TXT = {
         meAuto:'Opens by itself on the dates in the MonthEndDates tab.', total:'Total', making:'Making Excel file…',
         download:'Download Excel', openSheet:'Open in Google Sheets', started:'Month-end started', closedMsg:'Month-end closed',
         sumTitle:'Month-End Summary', sumText:(d,n)=>`${d}/${n} lines counted · value = qty × unit price`, closeConfirm:'Close month-end? Staff go back to the daily count.',
-        order:'Order', orderTitle:'Supplier Order', bsdOff:'BSD off day tomorrow (新⇒休息)', jjOff:'Jinjang off day tomorrow (旧⇒休息)', jjHas:'Jinjang has', jjNotToday:'Jinjang not counted today', jjNotList:'not on the Jinjang count list', jjNoLv:'no Jinjang level yet', jjLvLink:'Jinjang levels', jjLvTitle:n=>`${n} – Jinjang levels`, jjLvNote:'Jinjang orders by itself from these levels and the Jinjang count.', lvOff:'Fill up to – day before the supplier is off', jjLbl:'Jinjang', bsdLbl:'BSD', toJJ:'To Jinjang', toBSD:'To BSD', toBoth:'To Jinjang + BSD', sendWa2:'WhatsApp (2nd no.)', delivery:d=>`For delivery tomorrow (${d})`, offTmr:(n,d)=>`${n} is off tomorrow (${d}) – no order today`,
+        order:'Order', orderTitle:'Supplier Order', bsdOff:'BSD off day tomorrow (新⇒休息)', hrOff:'closed in the HR app', jjOff:'Jinjang off day tomorrow (旧⇒休息)', jjHas:'Jinjang has', jjNotToday:'Jinjang not counted today', jjNotList:'not on the Jinjang count list', jjNoLv:'no Jinjang level yet', jjLvLink:'Jinjang levels', jjLvTitle:n=>`${n} – Jinjang levels`, jjLvNote:'Jinjang orders by itself from these levels and the Jinjang count.', lvOff:'Fill up to – day before the supplier is off', jjLbl:'Jinjang', bsdLbl:'BSD', toJJ:'To Jinjang', toBSD:'To BSD', toBoth:'To Jinjang + BSD', sendWa2:'WhatsApp (2nd no.)', delivery:d=>`For delivery tomorrow (${d})`, offTmr:(n,d)=>`${n} is off tomorrow (${d}) – no order today`,
         beforeOff:'Day before their off day – stock up to the higher par', fillOff:(n,u)=>`fill up to ${n} ${u} (before off day)`, onHand:'on hand', par:'par', notToday:d=>`⚠ not counted today${d?' (last '+d+')':''}`,
         countedToday:'counted today', underMin:(t,m)=>`⚠ Total ${t} – under minimum order ${m}, supplier may not deliver`,
         sendWa:'Send on WhatsApp', sendTo:n=>`Send to ${n}`, xtraMeta:'Jinjang · when needed', setsLbl:'Jinjang cooking:', setHint:(n,q,u)=>`${n} batch ${q} ${u}`, copy:'Copy message', copied:'Copied', orderedToday:'✓ Ordered today', markOrdered:'Mark as ordered', noWa:'No WhatsApp for this supplier – tell them the list above (in person / by phone), then tap Mark as ordered.', recorded:'Order recorded', noOrder:'Nothing to order', belowMinShort:(n,m)=>`only ${n} needed, under minimum ${m}`, idleTitle:'No order needed today', enough:'stock enough', nothingToday:'Nothing to order today ✓', tapOpen:'tap to order by hand', closeCard:'close', belowMin:(n,m)=>`No order today – only ${n} needed, under minimum ${m}`, noSup:'No supplier items set up yet' },
@@ -275,7 +275,7 @@ const TXT = {
         meAuto:'到了 MonthEndDates 里的日期会自动开始。', total:'总计', making:'正在生成 Excel…',
         download:'下载 Excel', openSheet:'用 Google Sheets 打开', started:'月底盘点已开始', closedMsg:'月底盘点已结束',
         sumTitle:'月底总结', sumText:(d,n)=>`已点 ${d}/${n} 行 · 价值 = 数量 × 单价`, closeConfirm:'结束月底盘点？员工会回到每日盘点。',
-        order:'订货', orderTitle:'供应商订货', bsdOff:'BSD 明天休息（新⇒休息）', jjOff:'增江 明天休息（旧⇒休息）', jjHas:'增江现有', jjNotToday:'增江今天还没点', jjNotList:'不在增江盘点表', jjNoLv:'增江还没设定数量', jjLvLink:'增江设定', jjLvTitle:n=>`${n} – 增江设定数量`, jjLvNote:'增江的订货数量会按这些设定和增江的盘点自己算。', lvOff:'补到 – 供应商休息日的前一天', jjLbl:'增江', bsdLbl:'BSD', toJJ:'送增江', toBSD:'送 BSD', toBoth:'送增江 + BSD', sendWa2:'WhatsApp（第二个号码）', delivery:d=>`明天送货（${d}）`, offTmr:(n,d)=>`${n} 明天休息（${d}）– 今天不用订`,
+        order:'订货', orderTitle:'供应商订货', bsdOff:'BSD 明天休息（新⇒休息）', hrOff:'HR 排班：店休息', jjOff:'增江 明天休息（旧⇒休息）', jjHas:'增江现有', jjNotToday:'增江今天还没点', jjNotList:'不在增江盘点表', jjNoLv:'增江还没设定数量', jjLvLink:'增江设定', jjLvTitle:n=>`${n} – 增江设定数量`, jjLvNote:'增江的订货数量会按这些设定和增江的盘点自己算。', lvOff:'补到 – 供应商休息日的前一天', jjLbl:'增江', bsdLbl:'BSD', toJJ:'送增江', toBSD:'送 BSD', toBoth:'送增江 + BSD', sendWa2:'WhatsApp（第二个号码）', delivery:d=>`明天送货（${d}）`, offTmr:(n,d)=>`${n} 明天休息（${d}）– 今天不用订`,
         beforeOff:'明天之后是休息日 – 订到较高的库存量', fillOff:(n,u)=>`补到 ${n} ${u}（休息日前）`, onHand:'现有', par:'标准量', notToday:d=>`⚠ 今天还没点${d?'（上次 '+d+'）':''}`,
         countedToday:'今天已点', underMin:(t,m)=>`⚠ 总数 ${t} – 少于最低订量 ${m}，供应商可能不送`,
         sendWa:'用 WhatsApp 发送', sendTo:n=>`发给 ${n}`, xtraMeta:'增江 · 需要时才订', setsLbl:'增江要煮：', setHint:(n,q,u)=>`${n}一批 ${q} ${u}`, copy:'复制讯息', copied:'已复制', orderedToday:'✓ 今天已订', markOrdered:'标记为已订', noWa:'这个供应商没有 WhatsApp – 当面或打电话告诉他上面的清单，然后点「标记为已订」。', recorded:'订单已记录', noOrder:'不需要订', belowMinShort:(n,m)=>`只需要 ${n}，少于最低订量 ${m}`, idleTitle:'今天不用订', enough:'库存足够', nothingToday:'今天没有要订的 ✓', tapOpen:'点击可手动订货', closeCard:'关闭', belowMin:(n,m)=>`今天不用订 – 只需要 ${n}，少于最低订量 ${m}`, noSup:'还没有设定供应商货品' }
@@ -868,13 +868,14 @@ function renderOrders(){
   drawOrders();
 }
 function drawOrders(){
+  if (OD.bsdOff === undefined && OD.hrOff) OD.bsdOff = true;   // v129: BSD closing day from the HR app ticks itself (still editable)
   if (!OD.suppliers.length) { $('#body').innerHTML = `<div class="empty">${T('noSup')}</div>`; return; }
   // A supplier gets a card only if there is something to order today (or it was already ordered / opened by hand).
   OD.suppliers.forEach(s => { if (s.active === undefined) s.active = !s.offTomorrow && supTotal(s) > 0; });   // a supplier shows only when something needs ordering (BSD count or Jinjang count)
   const cards = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? card(s, si) : '').join('');
   const idle = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? '' :
     `<div class="it" onclick="openSup(${si})"><b>${esc(s.name)}</b> – ${esc(s.offTomorrow ? T('offTmr', s.name, OD.tomorrow.label) : s.belowMin ? T('belowMinShort', s.need, s.minOrder) : T('enough'))} <span class="sub">· ${T('tapOpen')}</span>${setChips(s) ? `<div style="margin-top:4px">${setChips(s)}</div>` : ''}</div>`).join('');
-  $('#body').innerHTML = `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0"><input type="checkbox" ${OD.bsdOff ? 'checked' : ''} onchange="OD.bsdOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('bsdOff')}</label><label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:6px 14px 0"><input type="checkbox" ${OD.jjOff ? 'checked' : ''} onchange="OD.jjOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('jjOff')}</label>` + (cards || `<div class="empty">${T('nothingToday')}</div>`) +
+  $('#body').innerHTML = `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0"><input type="checkbox" ${OD.bsdOff ? 'checked' : ''} onchange="OD.bsdOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('bsdOff')}${OD.hrOff ? ` <span style="color:var(--brand)">· ${T('hrOff')}</span>` : ''}</label><label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:6px 14px 0"><input type="checkbox" ${OD.jjOff ? 'checked' : ''} onchange="OD.jjOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('jjOff')}</label>` + (cards || `<div class="empty">${T('nothingToday')}</div>`) +
     (idle ? `<div class="idle"><div style="margin-bottom:4px">${T('idleTitle')}</div>${idle}</div>` : '');
   // v123: the message and the send buttons update while typing (no redraw, so the first tap on Send works)
   document.querySelectorAll('#body .qty').forEach(inp => { const up = e => {
@@ -1780,7 +1781,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v128';
+const APP_V = 'v129';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
