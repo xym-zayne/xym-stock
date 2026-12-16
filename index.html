@@ -1763,6 +1763,20 @@ async function wsSave(){
   catch(e){ b.disabled = false; b.textContent = zh ? '保存' : 'Save'; toast(T('notSaved') + ' ' + String(e.message || e)); }
 }
 // Owner: month list – total, by reason, by dish, every record with photo
+// v133: wastage limit = 3% of the month's total sales (owner types / Claude fills the POS total)
+function wsLimit(r, back){
+  const zh = wsZh(), s = Number(r.sales) || 0, lim = s * (r.limit || 0.03), pct = s ? (r.total || 0) / s * 100 : 0, over = s && (r.total || 0) > lim;
+  const line = s ? `<div class="srow" style="margin:0 14px"><span>${zh ? '营业额' : 'Sales'} RM ${s.toLocaleString('en-MY', { maximumFractionDigits: 2 })}</span><b style="color:${over ? 'var(--red)' : '#2E7D32'}">${pct.toFixed(2)}%</b></div>
+    <div class="cmeta" style="padding:2px 14px 6px">${zh ? '上限 3% = RM ' : 'Limit 3% = RM '}${lim.toFixed(2)} · ${over ? (zh ? '⚠ 超过了 RM ' : '⚠ over by RM ') + ((r.total || 0) - lim).toFixed(2) : (zh ? '还剩 RM ' : 'room left RM ') + (lim - (r.total || 0)).toFixed(2)}</div>`
+    : `<div class="cmeta" style="padding:2px 14px 6px">${zh ? '填这个月的营业额，就能看报废占几 %（上限 3%）' : 'Type this month\'s sales to see wastage as % (limit 3%)'}</div>`;
+  const box = curUser().role === 'Owner' ? `<div class="dbtns"><input id="wsSales" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '营业额 RM' : 'Sales RM'}" value="${s || ''}"><button class="btn ghost" onclick="wsSaveSales('${r.ym}', ${back})">${T('save')}</button></div>` : '';
+  return line + box;
+}
+async function wsSaveSales(ym, back){
+  const v = ($('#wsSales') || {}).value; if (!(Number(v) > 0)) { toast(T('numbers')); return; }
+  try { await call('setSales', PIN, ym, Number(v)); toast(T('refreshed')); } catch(e){ toast(String(e.message || e)); return; }
+  wsList(back);
+}
 async function wsList(back){
   const m = wsBox(), zh = wsZh(); WS = null; WL = { back }; m.innerHTML = wsHead(zh ? '报废记录' : 'Wastage records') + `<div class="empty">${T('loading')}</div>`;
   let r; try { r = await call('getWaste', PIN, ymOf(back)); } catch(e){ m.innerHTML = wsHead('报废') + `<div class="empty">${esc(String(e.message||e))}</div>`; return; }
@@ -1770,7 +1784,7 @@ async function wsList(back){
   const sr = (a) => a.map(x => `<div class="srow"><span>${esc(x.k)} <span class="sub">× ${x.n}</span></span><b>RM ${x.rm.toFixed(2)}</b></div>`).join('');
   m.innerHTML = wsHead(zh ? '报废记录' : 'Wastage records') +
     `<div class="dbtns"><button class="chip ${back===0?'on':''}" onclick="wsList(0)">${T('thisMonth')}</button><button class="chip ${back===1?'on':''}" onclick="wsList(1)">${T('lastMonth')}</button>${curUser().role === 'Owner' ? `<button class="btn save" onclick="wsForm()">+ ${zh ? '记录报废' : 'Record'}</button>` : ''}</div>
-    <div class="srow tot" style="margin:6px 14px"><span>${esc(r.ym)} · ${r.list.length} ${zh ? '次' : 'records'}</span><b>RM ${(r.total || 0).toFixed(2)}</b></div>` +
+    <div class="srow tot" style="margin:6px 14px"><span>${esc(r.ym)} · ${r.list.length} ${zh ? '次' : 'records'}</span><b>RM ${(r.total || 0).toFixed(2)}</b></div>${r.boss ? wsLimit(r, back) : ''}` +
     (r.list.length ? `<div class="group">${zh ? '按原因' : 'By reason'}</div><div style="padding:0 14px">${sr(r.byReason)}</div><div class="group">${zh ? '按产品' : 'By product'}</div><div style="padding:0 14px">${sr(r.byDish)}</div>
     <div class="group">${zh ? '全部记录' : 'All records'}</div><div class="list">${r.list.map(o => `<div class="row"><div class="info"><div class="name">${esc(o.dish)}${o.noodle ? ` <span class="sub">${esc(o.noodle)}</span>` : ''}</div>
       <div class="meta">${esc(o.when)} · ${esc(areaName(o.who))} · <b>${esc(o.reason)}</b>${o.note ? ' · ' + esc(o.note) : ''}</div><div class="meta">${esc(o.wasted)}</div>
@@ -1800,7 +1814,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v132';
+const APP_V = 'v133';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
