@@ -1763,18 +1763,19 @@ async function wsSave(){
   catch(e){ b.disabled = false; b.textContent = zh ? '保存' : 'Save'; toast(T('notSaved') + ' ' + String(e.message || e)); }
 }
 // Owner: month list – total, by reason, by dish, every record with photo
-// v133: wastage limit = 3% of the month's total sales (owner types / Claude fills the POS total)
+// v135: wastage target = 3–5% of the month's total food cost (Zayne 17/12) – green ≤ 3%, amber 3–5%, red > 5%
 function wsLimit(r, back){
-  const zh = wsZh(), s = Number(r.sales) || 0, lim = s * (r.limit || 0.03), pct = s ? (r.total || 0) / s * 100 : 0, over = s && (r.total || 0) > lim;
-  const line = s ? `<div class="srow" style="margin:0 14px"><span>${zh ? '营业额' : 'Sales'} RM ${s.toLocaleString('en-MY', { maximumFractionDigits: 2 })}</span><b style="color:${over ? 'var(--red)' : '#2E7D32'}">${pct.toFixed(2)}%</b></div>
-    <div class="cmeta" style="padding:2px 14px 6px">${zh ? '上限 3% = RM ' : 'Limit 3% = RM '}${lim.toFixed(2)} · ${over ? (zh ? '⚠ 超过了 RM ' : '⚠ over by RM ') + ((r.total || 0) - lim).toFixed(2) : (zh ? '还剩 RM ' : 'room left RM ') + (lim - (r.total || 0)).toFixed(2)}</div>`
-    : `<div class="cmeta" style="padding:2px 14px 6px">${zh ? '填这个月的营业额，就能看报废占几 %（上限 3%）' : 'Type this month\'s sales to see wastage as % (limit 3%)'}</div>`;
-  const box = curUser().role === 'Owner' ? `<div class="dbtns"><input id="wsSales" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '营业额 RM' : 'Sales RM'}" value="${s || ''}"><button class="btn ghost" onclick="wsSaveSales('${r.ym}', ${back})">${T('save')}</button></div>` : '';
+  const zh = wsZh(), f = Number(r.food) || 0, b = r.band || [0.03, 0.05], t = r.total || 0, pct = f ? t / f * 100 : 0;
+  const lo = f * b[0], hi = f * b[1], col = !f ? '' : pct > b[1] * 100 ? 'var(--red)' : pct > b[0] * 100 ? '#E08A00' : '#2E7D32';
+  const line = f ? `<div class="srow" style="margin:0 14px"><span>${zh ? '食材成本' : 'Food cost'} RM ${f.toLocaleString('en-MY', { maximumFractionDigits: 2 })}</span><b style="color:${col}">${pct.toFixed(2)}%</b></div>
+    <div class="cmeta" style="padding:2px 14px 6px">${zh ? '目标 3–5% = RM ' : 'Target 3–5% = RM '}${lo.toFixed(0)}–${hi.toFixed(0)} · ${t > hi ? (zh ? '⚠ 超过 5% 了 RM ' : '⚠ over 5% by RM ') + (t - hi).toFixed(2) : (zh ? '离 5% 还有 RM ' : 'room to 5%: RM ') + (hi - t).toFixed(2)}</div>`
+    : `<div class="cmeta" style="padding:2px 14px 6px">${zh ? '填这个月的食材成本，就能看报废占几 %（目标 3–5%）' : 'Type this month\'s food cost to see wastage as % (target 3–5%)'}</div>`;
+  const box = curUser().role === 'Owner' ? `<div class="dbtns"><input id="wsFood" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '食材成本 RM' : 'Food cost RM'}" value="${f || ''}"><button class="btn ghost" onclick="wsSaveFood('${r.ym}', ${back})">${T('save')}</button></div>` : '';
   return line + box;
 }
-async function wsSaveSales(ym, back){
-  const v = ($('#wsSales') || {}).value; if (!(Number(v) > 0)) { toast(T('numbers')); return; }
-  try { await call('setSales', PIN, ym, Number(v)); toast(T('refreshed')); } catch(e){ toast(String(e.message || e)); return; }
+async function wsSaveFood(ym, back){
+  const v = ($('#wsFood') || {}).value; if (!(Number(v) > 0)) { toast(T('numbers')); return; }
+  try { await call('setFoodCost', PIN, ym, Number(v)); toast(T('refreshed')); } catch(e){ toast(String(e.message || e)); return; }
   wsList(back);
 }
 async function wsList(back){
@@ -1814,7 +1815,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v133';
+const APP_V = 'v135';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
