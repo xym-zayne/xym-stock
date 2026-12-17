@@ -517,13 +517,23 @@ async function goJJOrder(){
 
 // Background sender: keeps unsent counts on the phone and retries until the server has them
 let FLUSHING = false;
+// A second Save can append rows while the first request is in flight.
+// Only acknowledge the original prefix. A reset or replacement must survive.
+function acknowledgeCounts(key, sent){
+  const current = JSON.parse(store.get(key) || '[]');
+  if (JSON.stringify(current.slice(0, sent.length)) !== JSON.stringify(sent)) return current.length;
+  const rest = current.slice(sent.length);
+  if (rest.length) store.set(key, JSON.stringify(rest));
+  else store.del(key);
+  return rest.length;
+}
 async function flush(tries){
   tries = tries||0;
   if (FLUSHING) return; FLUSHING = true;
   const pend = JSON.parse(store.get('xym_pending')||'[]');
   if (!pend.length){ FLUSHING=false; return; }
   const last = {}; pend.forEach(c => last[c.row] = c);
-  try { await call('saveDaily', PIN, Object.values(last)); store.del('xym_pending'); FLUSHING=false; setSync(''); }
+  try { await call('saveDaily', PIN, Object.values(last)); const more = acknowledgeCounts('xym_pending', pend); FLUSHING=false; if (more) return flush(); setSync(''); }
   catch(e){
     FLUSHING=false;
     if (String(e.message||e).includes('reload')) { store.del('xym_pending'); toast(T('listChanged')); load(); return; }
@@ -750,7 +760,7 @@ async function flushME(tries){
   const pend = JSON.parse(store.get('xym_me_pending')||'[]');
   if (!pend.length){ MFLUSH=false; return; }
   const last = {}; pend.forEach(c => last[c.row] = c);
-  try { await call('saveMonthEnd', PIN, Object.values(last)); store.del('xym_me_pending'); MFLUSH=false; if (MD && $('#prog')) footME(); }
+  try { await call('saveMonthEnd', PIN, Object.values(last)); const more = acknowledgeCounts('xym_me_pending', pend); MFLUSH=false; if (more) return flushME(); if (MD && $('#prog')) footME(); }
   catch(e){
     MFLUSH=false; const m = String(e.message||e);
     if (m.includes('reload') || m.includes('closed')) { store.del('xym_me_pending'); toast(m.includes('closed')?T('meOff'):T('listChanged')); load(); return; }
