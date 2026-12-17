@@ -1773,20 +1773,39 @@ async function wsSave(){
   catch(e){ b.disabled = false; b.textContent = zh ? '保存' : 'Save'; toast(T('notSaved') + ' ' + String(e.message || e)); }
 }
 // Owner: month list – total, by reason, by dish, every record with photo
-// v135: wastage target = 3–5% of the month's total food cost (Zayne 17/12) – green ≤ 3%, amber 3–5%, red > 5%
+// v136: follow Ray (RISE) – wastage ÷ total sales × 100, target ≤ 1.0% (green ≤ 1%, red > 1%).
+// Market reference 5–8% of food cost shown underneath when the food cost is known.
 function wsLimit(r, back){
-  const zh = wsZh(), f = Number(r.food) || 0, b = r.band || [0.03, 0.05], t = r.total || 0, pct = f ? t / f * 100 : 0;
-  const lo = f * b[0], hi = f * b[1], col = !f ? '' : pct > b[1] * 100 ? 'var(--red)' : pct > b[0] * 100 ? '#E08A00' : '#2E7D32';
-  const line = f ? `<div class="srow" style="margin:0 14px"><span>${zh ? '食材成本' : 'Food cost'} RM ${f.toLocaleString('en-MY', { maximumFractionDigits: 2 })}</span><b style="color:${col}">${pct.toFixed(2)}%</b></div>
-    <div class="cmeta" style="padding:2px 14px 6px">${zh ? '目标 3–5% = RM ' : 'Target 3–5% = RM '}${lo.toFixed(0)}–${hi.toFixed(0)} · ${t > hi ? (zh ? '⚠ 超过 5% 了 RM ' : '⚠ over 5% by RM ') + (t - hi).toFixed(2) : (zh ? '离 5% 还有 RM ' : 'room to 5%: RM ') + (hi - t).toFixed(2)}</div>`
-    : `<div class="cmeta" style="padding:2px 14px 6px">${zh ? '填这个月的食材成本，就能看报废占几 %（目标 3–5%）' : 'Type this month\'s food cost to see wastage as % (target 3–5%)'}</div>`;
-  const box = curUser().role === 'Owner' ? `<div class="dbtns"><input id="wsFood" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '食材成本 RM' : 'Food cost RM'}" value="${f || ''}"><button class="btn ghost" onclick="wsSaveFood('${r.ym}', ${back})">${T('save')}</button></div>` : '';
-  return line + box;
+  const zh = wsZh(), s = Number(r.sales) || 0, f = Number(r.food) || 0, t = r.total || 0, L = r.limit || 0.01, lim = s * L, pct = s ? t / s * 100 : 0, over = s && t > lim;
+  const fm = n => n.toLocaleString('en-MY', { maximumFractionDigits: 2 });
+  const line = s ? `<div class="srow" style="margin:0 14px"><span>${zh ? '营业额' : 'Sales'} RM ${fm(s)}</span><b style="color:${over ? 'var(--red)' : '#2E7D32'}">${pct.toFixed(2)}%</b></div>
+    <div class="cmeta" style="padding:2px 14px 6px">${zh ? '目标 ≤1% = RM ' : 'Target ≤1% = RM '}${lim.toFixed(0)} · ${over ? (zh ? '⚠ 超过了 RM ' : '⚠ over by RM ') + (t - lim).toFixed(2) : (zh ? '还剩 RM ' : 'room left RM ') + (lim - t).toFixed(2)}</div>`
+    : `<div class="cmeta" style="padding:2px 14px 6px">${zh ? '填这个月的营业额，就能看报废占几 %（目标 ≤1%）' : 'Type this month\'s sales to see wastage as % (target ≤1%)'}</div>`;
+  const ref = f ? `<div class="cmeta" style="padding:0 14px 6px">${zh ? '食材成本 RM ' : 'Food cost RM '}${fm(f)} · ${(t / f * 100).toFixed(2)}% · ${zh ? '市场参考 5–8%' : 'market ref. 5–8%'}</div>` : '';
+  const box = curUser().role === 'Owner' ? `<div class="dbtns"><input id="wsSales" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '营业额 RM' : 'Sales RM'}" value="${s || ''}"><button class="btn ghost" onclick="wsSaveSales('${r.ym}', ${back})">${T('save')}</button></div>
+    <div class="dbtns"><input id="wsFood" class="qty" inputmode="decimal" style="flex:1;max-width:none" placeholder="${zh ? '食材成本 RM' : 'Food cost RM'}" value="${f || ''}"><button class="btn ghost" onclick="wsSaveFood('${r.ym}', ${back})">${T('save')}</button></div>` : '';
+  return line + ref + box;
+}
+async function wsSaveSales(ym, back){
+  const v = ($('#wsSales') || {}).value; if (!(Number(v) > 0)) { toast(T('numbers')); return; }
+  try { await call('setSales', PIN, ym, Number(v)); toast(T('refreshed')); } catch(e){ toast(String(e.message || e)); return; }
+  wsList(back);
 }
 async function wsSaveFood(ym, back){
   const v = ($('#wsFood') || {}).value; if (!(Number(v) > 0)) { toast(T('numbers')); return; }
   try { await call('setFoodCost', PIN, ym, Number(v)); toast(T('refreshed')); } catch(e){ toast(String(e.message || e)); return; }
   wsList(back);
+}
+// v136: Ray's weekly check – each week (Mon–Sun) rank the top 3 losses by RM
+function wsWeeks(list){
+  const wk = {}, mon = d => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.toISOString ? `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}` : d; };
+  list.forEach(o => { if (!o.day) return; const k = mon(o.day); const w = wk[k] = wk[k] || {}; const d = o.dish || '-'; w[d] = w[d] || { k: d, n: 0, rm: 0 }; w[d].n++; w[d].rm += o.cost || 0; });
+  return Object.keys(wk).sort().reverse().map(k => ({ wk: k, top: Object.values(wk[k]).sort((a, b) => b.rm - a.rm || b.n - a.n).slice(0, 3) }));
+}
+function wsWeekHtml(list){
+  const zh = wsZh(), w = wsWeeks(list); if (!w.length) return '';
+  return `<div class="group">${zh ? '每周前 3 大损失' : 'Top 3 losses each week'}</div><div style="padding:0 14px">` + w.map(x => `<div class="cmeta" style="padding:6px 0 2px">${zh ? '周一 ' : 'Week of '}${x.wk.slice(8)}/${x.wk.slice(5, 7)}</div>` +
+    x.top.map((t, i) => `<div class="srow"><span>${i + 1}. ${esc(t.k)} <span class="sub">× ${t.n}</span></span><b>RM ${t.rm.toFixed(2)}</b></div>`).join('')).join('') + `</div>`;
 }
 async function wsList(back){
   const m = wsBox(), zh = wsZh(); WS = null; WL = { back }; m.innerHTML = wsHead(zh ? '报废记录' : 'Wastage records') + `<div class="empty">${T('loading')}</div>`;
@@ -1796,7 +1815,7 @@ async function wsList(back){
   m.innerHTML = wsHead(zh ? '报废记录' : 'Wastage records') +
     `<div class="dbtns"><button class="chip ${back===0?'on':''}" onclick="wsList(0)">${T('thisMonth')}</button><button class="chip ${back===1?'on':''}" onclick="wsList(1)">${T('lastMonth')}</button>${curUser().role === 'Owner' ? `<button class="btn save" onclick="wsForm()">+ ${zh ? '记录报废' : 'Record'}</button>` : ''}</div>
     <div class="srow tot" style="margin:6px 14px"><span>${esc(r.ym)} · ${r.list.length} ${zh ? '次' : 'records'}</span><b>RM ${(r.total || 0).toFixed(2)}</b></div>${r.boss ? wsLimit(r, back) : ''}` +
-    (r.list.length ? `<div class="group">${zh ? '按原因' : 'By reason'}</div><div style="padding:0 14px">${sr(r.byReason)}</div><div class="group">${zh ? '按产品' : 'By product'}</div><div style="padding:0 14px">${sr(r.byDish)}</div>
+    (r.list.length ? `<div class="group">${zh ? '按原因' : 'By reason'}</div><div style="padding:0 14px">${sr(r.byReason)}</div>${wsWeekHtml(r.list)}<div class="group">${zh ? '按产品' : 'By product'}</div><div style="padding:0 14px">${sr(r.byDish)}</div>
     <div class="group">${zh ? '全部记录' : 'All records'}</div><div class="list">${r.list.map(o => `<div class="row"><div class="info"><div class="name">${esc(o.dish)}${o.noodle ? ` <span class="sub">${esc(o.noodle)}</span>` : ''}</div>
       <div class="meta">${esc(o.when)} · ${esc(areaName(o.who))} · <b>${esc(o.reason)}</b>${o.note ? ' · ' + esc(o.note) : ''}</div><div class="meta">${esc(o.wasted)}</div>
       ${o.photo ? `<div class="meta"><a href="${esc(o.photo)}" target="_blank">📷 ${zh ? '看照片' : 'Photo'}</a></div>` : ''}</div><div class="bigq">${o.cost !== undefined ? o.cost.toFixed(2) : ''}<small>RM</small></div></div>`).join('')}</div>`
@@ -1825,7 +1844,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v135';
+const APP_V = 'v136';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
