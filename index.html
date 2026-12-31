@@ -323,7 +323,7 @@ async function load(){
     DATA = await call('getDaily', PIN); EDITS = {}; USER = DATA.user; store.set('xym_role', DATA.user.role);
     if (!JJ_COUNT_ON && DATA.user.role === 'Jinjang') return loadDeliv();
     if (MODE_SET === 'deliv' && canDeliv()) return loadDeliv();
-    if (DATA.me && DATA.me.active && MODE_SET !== 'daily' && DATA.user.role !== 'Viewer') { MODE = 'month'; return loadME(); }
+    if (DATA.me && DATA.me.active && MODE_SET !== 'daily' && DATA.user.role !== 'Viewer' && DATA.user.role !== 'Jinjang') { MODE = 'month'; return loadME(); }
     if (DATA.user.role !== 'Owner') MODE = 'daily';
     JSON.parse(store.get('xym_pending')||'[]').forEach(c => {   // still-unsent counts stay visible
       const it = DATA.items.find(x => x.row===c.row); if (!it) return;
@@ -601,8 +601,8 @@ function tabsHtml(){
   if (u.role === 'Viewer') return `<div class="tabs">${b('daily',T('daily'))}${JJ_COUNT_ON ? b('jjc',T('jjTab')) : ''}${b('month',T('month'))}${b('order',T('order'))}${b('deliv',T('deliv'))}${b('stock',T('stockTab'))}</div><div class="robar">👁 ${T('viewOnly')}</div>`;
   if (u.role === 'Owner') return `<div class="tabs">${b('daily',T('daily'))}${JJ_COUNT_ON ? b('jjc',T('jjTab')) : ''}${b('month',T('month'))}${b('order',T('order'))}${b('deliv',T('deliv') + delivBadge())}${b('stock',T('stockTab'))}${menu}</div>`;
   if (u.role === 'Jinjang' && !JJ_COUNT_ON) return '';
-  if (u.role === 'Jinjang') { const meOn = (DATA && DATA.me && DATA.me.active) || (MD && MD.me && MD.me.active), cm = meOn ? 'month' : 'daily';
-    return `<div class="tabs"><button class="tab ${MODE===cm?'on':''}" onclick="setMode('${cm}')">${T(cm)}</button>${b('deliv',T('deliv') + delivBadge())}</div>`; }
+  if (u.role === 'Jinjang') {   // v137: Jinjang has no month-end list – its daily count stays open on month-end days too
+    return `<div class="tabs">${b('daily',T('daily'))}${b('deliv',T('deliv') + delivBadge())}</div>`; }
   if (isBarU()) { const meOn = (DATA && DATA.me && DATA.me.active) || (MD && MD.me && MD.me.active), cm = meOn ? 'month' : 'daily';
     return `<div class="tabs"><button class="tab ${MODE===cm?'on':''}" onclick="setMode('${cm}')">${T(cm)}</button></div>`; }   // v124: no Deliveries tab for Bar (vendor deliveries count as received in full)
   if (u.area === 'Kitchen' && u.role !== 'Jinjang') {
@@ -1844,7 +1844,7 @@ async function saveVB(){
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
 let ACCTS = null;
-const APP_V = 'v136';
+const APP_V = 'v137';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
