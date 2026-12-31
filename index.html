@@ -746,9 +746,21 @@ function footME(){
   $('#prog').textContent = T('meProg', done, MD.items.length) + (n ? T('unsaved', n) : '');
   $('#save').disabled = n === 0; $('#save').textContent = n ? T('saveN', n) : T('save');
 }
-function saveME(){
+// v138: a count far from last month (limits come from the server) is asked again before it is saved
+const meFar = (i, q) => q !== '' && i.hi !== undefined && (Number(q) >= i.hi || (i.lo !== undefined && Number(q) <= i.lo));
+function meFarRow(i, q){ const h = itemHint(i);
+  return `<div class="srow"><span>${esc(itemName(i))} <span class="sub">${esc(locName(i))}</span>${h ? `<br><span class="sub">${esc(h)}</span>` : ''}</span><span style="text-align:right;white-space:nowrap"><b>${esc(q)} ${esc(uBoth(i.uom))}</b><br><span class="sub">${T('last')}: ${esc(i.prev)}</span></span></div>`; }
+function meFarFix(row){ closeSum(); const el = document.querySelector(`.qty[data-row="${row}"]`); if (el) { el.scrollIntoView({ block:'center' }); el.focus(); el.select(); } }
+function saveME(ok){
   const changes = Object.keys(MEDITS).map(r => { const it = MD.items.find(x => x.row===Number(r)); return { row:it.row, pid:it.pid, qty:MEDITS[r] }; });
   if (changes.find(c => c.qty !== '' && isNaN(Number(c.qty)))) { toast(T('numbers')); return; }
+  const far = ok === true ? [] : changes.map(c => ({ c, it: MD.items.find(x => x.row===c.row) })).filter(x => meFar(x.it, x.c.qty));
+  if (far.length) {
+    $('#sTitle').textContent = T('farT'); $('#sText').textContent = T('farX');
+    $('#sList').innerHTML = far.map(x => meFarRow(x.it, x.c.qty)).join('');
+    $('#sBtns').innerHTML = `<button class="btn clear" onclick="meFarFix(${far[0].it.row})">${T('kgFix')}</button><button class="btn save" onclick="closeSum();saveME(true)">${T('farYes')}</button>`;
+    $('#sum').classList.add('show'); return;
+  }
   changes.forEach(c => { const it = MD.items.find(x => x.row===c.row); it.qty = c.qty===''?'':Number(c.qty); it.counted = c.qty!==''; it.last=''; });
   MEDITS = {}; drawME(); toast(T('saved', changes.length));
   store.set('xym_me_pending', JSON.stringify(JSON.parse(store.get('xym_me_pending')||'[]').concat(changes)));
@@ -788,7 +800,8 @@ function openSum(){
   $('#sTitle').textContent = T('sumTitle');
   $('#sText').textContent = T('sumText', done, MD.items.length);
   $('#sList').innerHTML = Object.keys(by).map(l => `<div class="srow"><span>${esc(by[l].name)} <span class="sub">${l} · ${by[l].d}/${by[l].n}</span></span><b>${rm(by[l].v)}</b></div>`).join('')
-    + `<div class="srow tot"><span>${T('total')}</span><b>${rm(tot)}</b></div>`;
+    + `<div class="srow tot"><span>${T('total')}</span><b>${rm(tot)}</b></div>`
+    + (f => f.length ? `<div class="srow"><b>⚠ ${T('farOwn', f.length)}</b></div>` + f.map(i => meFarRow(i, i.qty)).join('') : '')(MD.items.filter(i => i.counted && meFar(i, i.qty)));
   $('#sBtns').innerHTML = `<button class="btn save" onclick="exportME()" id="xBtn">${T('exportX')}</button>
     ${MD.me.active ? `<button class="btn danger" onclick="closeME()">${T('closeME')}</button>` : `<button class="btn ghost" onclick="startME()">${T('start')}</button>`}
     <button class="btn clear" onclick="closeSum()">${T('close')}</button>`;
@@ -1843,8 +1856,10 @@ async function saveVB(){
 // ---------- Owner: switch to another account without typing its PIN ----------
 Object.assign(TXT.en, { switchAcc:'Switch', switchT:'Switch account', viewAs:a=>`👁 Viewing as ${a} · tap here to go back to Owner`, ownerShort:'Owner' });
 Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`👁 正在以「${a}」身份查看 · 点这里回到老板`, ownerShort:'老板' });
+Object.assign(TXT.en, { farT:'⚠ Is this right?', farX:'Very different from last month. Check the number and the unit (carton or pack?).', farYes:'Yes, save', farOwn:n=>`Far from last month · ${n}` });
+Object.assign(TXT.zh, { farT:'⚠ 数量对吗？', farX:'和上个月差很多。请检查数量和单位（箱还是包？）。', farYes:'对，保存', farOwn:n=>`和上个月差很多 · ${n}` });
 let ACCTS = null;
-const APP_V = 'v137';
+const APP_V = 'v138';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
