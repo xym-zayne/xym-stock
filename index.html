@@ -458,7 +458,7 @@ function drawList(){
       return `<div class="row ${i.counted?'done':'todo'}">
         <div class="info"><div class="name ${i.photo?'ph':''}" ${i.photo?`onclick="showPhoto(${i.row})"`:''}>${esc(itemName(i))}${sub?` <span class="sub">${esc(sub)}</span>`:''}${tickHtml(tickOf(i.id, i.at, inDay(i.at) && i.qty !== '' && i.min !== '' && i.min !== undefined && Number(i.qty) <= Number(i.min), i.so, i.jj), i.id)}</div>
           ${hint ? `<div class="hint">${esc(hint)}</div>` : ''}
-          <div class="meta">${i.photo?`<span class="phtag">${T('photo')}</span> · `:''}${esc(uBoth(i.uom))}${i.at ? ' · '+T('updated')+' '+esc(i.at) : ''}${i.mef ? ' · <b style="color:var(--blue,#1a73e8)">'+T(i.mef === 'est' ? 'meEst' : 'meFill')+'</b>' : ''}${i.jj && isBoss() ? ` · <a href="#" onclick="openJJLvId('${esc(i.id)}');return false">${T('setLv')}</a>` : i.lv && isBoss() ? lvLink(i, uName(String(i.uom).toLowerCase())) : ''}</div></div>
+          <div class="meta">${i.photo?`<span class="phtag">${T('photo')}</span> · `:''}${esc(uBoth(i.uom))}${i.at ? ' · '+T('updated')+' '+esc(i.at) : ''}${i.mef ? ' · <b style="color:var(--blue,#1a73e8)">'+T(i.mef === 'est' ? 'meEst' : 'meFill')+'</b>' : ''}${i.jj && isBoss() ? ` · <a href="#" onclick="openJJLvId('${esc(i.id)}');return false">${T('setLv')}</a>` : i.lv && isBoss() ? (isEst(i) ? ` · <b style="color:#a65f00">${T('estTag', i.lv.min)}</b>` : '') + lvLink(i, uName(String(i.uom).toLowerCase())) : ''}</div></div>
         <input class="qty ${(i.row in EDITS)?'changed':''}" inputmode="decimal" data-row="${i.row}" value="${esc(val)}" placeholder="${!i.counted && i.qty!=='' ? esc(i.qty) : '–'}">
       </div>`; }).map((h, k) => swipeWrap(by[g][k].id, h)).join('') + '</div>').join('') || `<div class="empty">${T('noItems')}</div>`;
   swipeRows();
@@ -646,7 +646,9 @@ async function refreshOrders(){
     const key = x => JSON.stringify(x.suppliers.map(s => [s.id, s.orderedToday, s.lines.map(l => [l.id, l.onHand, l.when, l.qty, l.jjOnHand, l.jjWhen, l.jj, l.jjLv])]));
     if (key(d) === key(OD)) return;
     const op = {}; OD.suppliers.forEach(s => { if (s.open) op[s.id] = 1; }); d.suppliers.forEach(s => { if (op[s.id]) s.open = true; });
-    OD = remember('order', d); redraw(renderOrders);
+    const old = OD; OD = remember('order', d);   // the ticks are copied after saving, so a tick never stays on the phone for the next day
+    d.suppliers.forEach(s => { const o = old.suppliers.find(x => x.id === s.id); if (o && o.batch !== undefined) { s.batch = o.batch; s.batchKnown = o.batchKnown; } });
+    redraw(renderOrders);
   } catch(e){}
 }
 // Check for other people's changes every minute, and whenever the app is opened again
@@ -848,7 +850,24 @@ async function loadOrders(){
 // One message per supplier. Only-BSD suppliers (Soya Boss) keep the old one-line message.
 // Others: 明天麻烦下：\n<item> Jinjang 3包 / BSD 2包\n…\n谢谢
 const ZHAOJIU = ['S02'];   // suppliers where Zayne writes 新⇒照旧 (Kim Sui Groceries)
+// v139: weekly fishball batch for BSD (S04). Comes every Saturday evening on top of the nightly order and was never in the app. One tick adds it to the message and the record.
+const BATCH = { S04: [['RM046', 10], ['RM050', 6], ['RM052', 20]] };   // vendor units (包), from the December bills
+Object.assign(TXT.en, { btch:'Weekly batch (arrives Saturday)', btKnown:'He already has this order: save it in the app only, leave it out of the message', btNote:'Added on top of the BSD amounts above.', btSave:'Save in the app, no WhatsApp', btNoMsg:'Nothing to send, only save in the app' });
+Object.assign(TXT.zh, { btch:'每周固定货（星期六到）', btKnown:'他已经知道了：只在 app 记录，不写进讯息', btNote:'这些是另外加的，不在上面 BSD 的数量里。', btSave:'只在 app 记录，不发 WhatsApp', btNoMsg:'没有讯息要发，只在 app 记录' });
+const batchOf = s => s.batch ? (BATCH[s.id] || []).filter(b => s.lines.some(l => l.id === b[0])) : [];
+const batchQty = (s, id) => batchOf(s).reduce((a, b) => a + (b[0] === id ? b[1] : 0), 0);
+const batchTxt = s => '每周固定（新店）⇒' + batchOf(s).map(b => { const l = s.lines.find(x => x.id === b[0]); return `${l.word}${b[1]}${l.oUnit || ''}`; }).join(' ');
+const baseTotal = s => supTotal(s) - batchOf(s).reduce((a, b) => a + b[1], 0);
 function orderMsg(s){
+  if (!batchOf(s).length) return orderMsg0(s);
+  return [baseTotal(s) > 0 ? orderMsg0(s) : '', s.batchKnown ? '' : batchTxt(s)].filter(Boolean).join('\n');
+}
+function batchTog(si, k, on){ const s = OD.suppliers[si]; s[k] = on; if (k === 'batch') { s.open = on || s.open; if (!on) s.batchKnown = false; } drawOrders(); }
+function batchHtml(s, si){ if (!BATCH[s.id] || s.offTomorrow) return '';
+  const row = (k, on, lab) => `<label class="cmeta" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" style="width:22px;height:22px;flex:none" ${on ? 'checked' : ''} onchange="batchTog(${si},'${k}',this.checked)"><span>${lab}</span></label>`;
+  const what = BATCH[s.id].map(b => { const l = s.lines.find(x => x.id === b[0]); return l ? `${esc(itemName(l))} ${b[1]}${esc(l.oUnit || '')}` : ''; }).filter(Boolean).join(' · ');
+  return row('batch', s.batch, `<b>${T('btch')}</b><br>${what}`) + (s.batch ? `<div class="cmeta">${T('btNote')}</div>${row('batchKnown', s.batchKnown, T('btKnown'))}` : ''); }
+function orderMsg0(s){
   const zu = u => (UNIT_ZH[String(u || '').toLowerCase()] || String(u || '').toLowerCase());
   const nf = n => String(Math.round(Number(n) * 100) / 100);
   if (!s.style && s.lines.every(l => l.deliv === 'BSD')) {   // Soya Boss: old one-line message
@@ -882,7 +901,7 @@ function orderMsg(s){
     return p ? `${l.word} ${p}` : ''; }).filter(Boolean);
   return [(s.prefix || '').replace(/[：:]?$/, '：'), ...rows, s.suffix].filter(Boolean).join('\n');
 }
-const supTotal = s => s.lines.reduce((a, l) => a + (OD && OD.bsdOff ? 0 : Number(l.qty) || 0) + (OD && OD.jjOff ? 0 : Number(l.jj) || 0), 0) + (OD && OD.bsdOff && s.lines.some(l => l.deliv !== 'JJ') ? 0.001 : 0) + (OD && OD.jjOff && s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD') ? 0.001 : 0);
+const supTotal = s => batchOf(s).reduce((a, b) => a + b[1], 0) + s.lines.reduce((a, l) => a + (OD && OD.bsdOff ? 0 : Number(l.qty) || 0) + (OD && OD.jjOff ? 0 : Number(l.jj) || 0), 0) + (OD && OD.bsdOff && s.lines.some(l => l.deliv !== 'JJ') ? 0.001 : 0) + (OD && OD.jjOff && s.lines.some(l => l.deliv !== 'BSD' && l.src !== 'BSD') ? 0.001 : 0);
 function waLink(s, n){ return 'https:\/\/wa.me/' + (n === 2 ? s.wa2 : s.wa) + '?text=' + encodeURIComponent(orderMsg(s)); }
 function renderOrders(){
   $('#app').innerHTML = `
@@ -895,11 +914,12 @@ function renderOrders(){
 function drawOrders(){
   if (OD.bsdOff === undefined && OD.hrOff) OD.bsdOff = true;   // v129: BSD closing day from the HR app ticks itself (still editable)
   if (!OD.suppliers.length) { $('#body').innerHTML = `<div class="empty">${T('noSup')}</div>`; return; }
+  OD.suppliers.forEach(s => { if (s.batch === undefined && BATCH[s.id] && store.get('xym_batch_' + s.id) === OD.today) { s.batch = true; s.batchKnown = true; } });   // already saved tonight: a re-send keeps it in the record
   // A supplier gets a card only if there is something to order today (or it was already ordered / opened by hand).
   OD.suppliers.forEach(s => { if (s.active === undefined) s.active = !s.offTomorrow && supTotal(s) > 0; });   // a supplier shows only when something needs ordering (BSD count or Jinjang count)
   const cards = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? card(s, si) : '').join('');
   const idle = OD.suppliers.map((s, si) => (s.active || s.orderedToday || s.open) ? '' :
-    `<div class="it" onclick="openSup(${si})"><b>${esc(s.name)}</b> – ${esc(s.offTomorrow ? T('offTmr', s.name, OD.tomorrow.label) : s.belowMin ? T('belowMinShort', s.need, s.minOrder) : T('enough'))} <span class="sub">· ${T('tapOpen')}</span>${setChips(s) ? `<div style="margin-top:4px">${setChips(s)}</div>` : ''}</div>`).join('');
+    `<div class="it" onclick="openSup(${si})"><b>${esc(s.name)}</b> – ${esc(s.offTomorrow ? T('offTmr', s.name, OD.tomorrow.label) : s.belowMin ? T('belowMinShort', s.need, s.minOrder) : T('enough'))} <span class="sub">· ${T('tapOpen')}</span>${setChips(s) ? `<div style="margin-top:4px">${setChips(s)}</div>` : ''}${BATCH[s.id] && !s.offTomorrow ? `<div onclick="event.stopPropagation()">${batchHtml(s, si)}</div>` : ''}</div>`).join('');
   $('#body').innerHTML = `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0"><input type="checkbox" ${OD.bsdOff ? 'checked' : ''} onchange="OD.bsdOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('bsdOff')}${OD.hrOff ? ` <span style="color:var(--brand)">· ${T('hrOff')}</span>` : ''}</label><label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:6px 14px 0"><input type="checkbox" ${OD.jjOff ? 'checked' : ''} onchange="OD.jjOff=this.checked;OD.suppliers.forEach(s=>delete s.active);drawOrders()"> ${T('jjOff')}</label>` + (cards || `<div class="empty">${T('nothingToday')}</div>`) +
     (idle ? `<div class="idle"><div style="margin-bottom:4px">${T('idleTitle')}</div>${idle}</div>` : '');
   // v123: the message and the send buttons update while typing (no redraw, so the first tap on Send works)
@@ -911,8 +931,8 @@ function drawOrders(){
 }
 function liveCard(si){
   const s = OD.suppliers[si]; if (!s) return; const total = supTotal(s), low = s.minOrder && total < s.minOrder;
-  const dis = s.offTomorrow || total === 0 || !s.wa || low;
-  const m = document.getElementById('msg' + si); if (m) m.textContent = total ? orderMsg(s) : T('noOrder');
+  const dis = s.offTomorrow || total === 0 || !s.wa || low || !orderMsg(s);
+  const m = document.getElementById('msg' + si); if (m) m.textContent = total ? orderMsg(s) || T('btNoMsg') : T('noOrder');
   [['wa' + si, 1], ['wa' + si + 'b', 2]].forEach(([id, n]) => { const a = document.getElementById(id); if (!a) return; a.classList.toggle('dis', !!dis); a.href = dis ? '#' : waLink(s, n); });
   const c = document.getElementById('cp' + si); if (c) c.disabled = !total;
   const mo = document.getElementById('mo' + si); if (mo) mo.disabled = !!(s.offTomorrow || total === 0 || low);
@@ -927,7 +947,7 @@ function setTog(i, on){ const n = OD.sets[i].name; OD.setOn = OD.setOn || {}; OD
   OD.suppliers.forEach(s => { if (on && s.lines.some(l => l.extra && (l.sets || []).some(x => x.set === n))) s.open = true; }); drawOrders(); }
 function l_more(si, li){ const l = OD.suppliers[si].lines[li]; l.more = !l.more; drawOrders(); }
 function openSup(si){ OD.suppliers[si].open = true; drawOrders(); }
-function closeSup(si){ const s = OD.suppliers[si]; s.open = false; s.lines.forEach(l => { l.qty = 0; l.jj = ''; }); drawOrders(); }
+function closeSup(si){ const s = OD.suppliers[si]; s.open = false; s.batch = false; s.batchKnown = false; s.lines.forEach(l => { l.qty = 0; l.jj = ''; }); drawOrders(); }
 function card(s, si){
     const total = supTotal(s);
     const head = s.offTomorrow ? `<div class="warn">${esc(T('offTmr', s.name, OD.tomorrow.label))}</div>`
@@ -956,14 +976,14 @@ function card(s, si){
         <div class="qins">${l.deliv !== 'BSD' && !(l.deliv === 'BOTH' && !l.jjIn) ? box('jj') : ''}${l.deliv !== 'JJ' ? box('qty') : ''}</div></div>`; }).join('')
       ;
     const under = !s.offTomorrow && s.minOrder && total > 0 && total < s.minOrder ? `<div class="warn">${esc(T('underMin', total, s.minOrder))}</div>` : '';
-    const dis = s.offTomorrow || total === 0 || !s.wa || (s.minOrder && total < s.minOrder);
+    const dis = s.offTomorrow || total === 0 || !s.wa || (s.minOrder && total < s.minOrder) || !orderMsg(s);
     const manual = s.open && !s.active && !s.orderedToday;
     return `<div class="card ordc"><h3 ${manual?`onclick="closeSup(${si})" style="cursor:pointer;display:flex;justify-content:space-between"`:''}>${esc(s.name)}${setChips(s) ? `<span class="setcks">${setChips(s)}</span>` : ''}${manual?`<span class="sub" style="font-size:15px">${T('closeCard')} ▲</span>`:''}</h3>${head}<div class="list" style="margin:0 0 10px;border-left:0;border-right:0;border-radius:0">${rows}</div>
-      ${under}<div class="msg" id="msg${si}">${total ? esc(orderMsg(s)) : T('noOrder')}</div>
+      ${batchHtml(s, si)}${under}<div class="msg" id="msg${si}">${total ? esc(orderMsg(s) || T('btNoMsg')) : T('noOrder')}</div>
       <div class="actions">${s.wa ? `<button class="btn clear" id="cp${si}" onclick="copyMsg(${si})" ${total?'':'disabled'}>${T('copy')}</button>` : ''}
       ${s.wa ? `<a class="btn wa ${dis?'dis':''}" id="wa${si}" href="${dis?'#':waLink(s)}" target="_blank" onclick="recordOrder(${si})">${s.wa2 ? esc(T('sendTo', s.contact || waNo(s.wa))) : T('sendWa')}</a>${s.wa2 ? `<a class="btn wa ${dis?'dis':''}" id="wa${si}b" href="${dis?'#':waLink(s, 2)}" target="_blank" onclick="recordOrder(${si})">${esc(T('sendTo', s.contact2 || waNo(s.wa2)))}</a>` : ''}`
              : `<button class="btn save" id="mo${si}" onclick="recordOrder(${si})" ${(s.offTomorrow || total === 0 || (s.minOrder && total < s.minOrder)) ? 'disabled' : ''}>${T('markOrdered')}</button>`}</div>
-      ${s.wa ? '' : `<div class="cmeta">${T('noWa')}</div>`}</div>`;
+      ${s.wa && s.batch ? `<div class="actions"><button class="btn clear" onclick="recordOrder(${si})">${T('btSave')}</button></div>` : ''}${s.wa ? '' : `<div class="cmeta">${T('noWa')}</div>`}</div>`;
 }
 // Owner: Jinjang levels (JJCount) for one item – same rule as BSD levels, plus "fill up to" before the supplier's off day
 function openJJLv(si, li){
@@ -1005,9 +1025,10 @@ function copyMsg(si){
 }
 function recordOrder(si){
   const s = OD.suppliers[si];
-  const off = !!OD.bsdOff, offJ = !!OD.jjOff, lines = s.lines.filter(l => (!off && Number(l.qty) > 0) || (!offJ && Number(l.jj) > 0)).map(l => ({ id:l.id, qty: off ? 0 : Number(l.qty) || 0, jj: offJ ? 0 : Number(l.jj) || 0, unit: l.oUnit || l.uom, per: l.oPer || 1 }));
+  const off = !!OD.bsdOff, offJ = !!OD.jjOff, lines = s.lines.map(l => ({ id:l.id, qty: (off ? 0 : Number(l.qty) || 0) + batchQty(s, l.id), jj: offJ ? 0 : Number(l.jj) || 0, unit: l.oUnit || l.uom, per: l.oPer || 1 })).filter(l => l.qty > 0 || l.jj > 0);
   if (!lines.length || s.offTomorrow) return;
-  call('saveOrder', PIN, s.id, lines, orderMsg(s)).then(() => { s.orderedToday = true; toast(T('recorded')); drawOrders(); }).catch(e => toast(String(e.message||e)));
+  const bt = batchOf(s).length > 0, note = orderMsg(s) + (bt && s.batchKnown ? (orderMsg(s) ? '\n' : '') + batchTxt(s) + '（已订，只记录）' : '');
+  call('saveOrder', PIN, s.id, lines, note).then(() => { s.orderedToday = true; if (bt) store.set('xym_batch_' + s.id, OD.today); else store.del('xym_batch_' + s.id); toast(T('recorded')); drawOrders(); }).catch(e => toast(String(e.message||e)));
 }
 
 // ================= Jinjang ⇄ BSD Deliveries =================
@@ -1859,7 +1880,7 @@ Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`�
 Object.assign(TXT.en, { farT:'⚠ Is this right?', farX:'Very different from last month. Check the number and the unit (carton or pack?).', farYes:'Yes, save', farOwn:n=>`Far from last month · ${n}` });
 Object.assign(TXT.zh, { farT:'⚠ 数量对吗？', farX:'和上个月差很多。请检查数量和单位（箱还是包？）。', farYes:'对，保存', farOwn:n=>`和上个月差很多 · ${n}` });
 let ACCTS = null;
-const APP_V = 'v138';
+const APP_V = 'v139';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
@@ -1903,6 +1924,11 @@ Object.assign(TXT.en, { satW:'Sat:', setLv:'Set levels', lvTitle:n=>`${n} – le
 Object.assign(TXT.zh, { satW:'周六：', setLv:'设定', lvTitle:n=>`${n} – 设定数量`, lvWd:'平日', lvSat:'星期六（周末订货）', lvMin:'最低量 – 剩这么多或更少就订', lvRq:'订（固定数量）', lvPar:'或 补到',
   lvNote:'「订」或「补到」选一个填。星期六不填就跟平日一样。', lvNote1:'每天一样。「订」或「补到」选一个填。', lvSaved:'已保存 ✓', fillRule:(m,p,u)=>`剩 ${m} 或更少 → 补到 ${p} ${u}`,
   removedU:n=>`${n} 已移除`, undo:'复原' });
+// v139: low levels put in by Claude on 1 Jan 2027, not checked by Zayne. The tag goes away by itself when the number is changed.
+const EST_LV = { RM003:60, RM008:24, RM010:13, RM001:13, RM035:17, RM017:15, RM018:6, RM005:2.5, RM022:2, RM013:2, RM023:0.7, PK003:5, PK009:3, PK013:1, RM014:5, RM004:3.5, RM002:1, RM012:0.5, RM015:0.5, RM019:0.5, RM025:0.5, RM033:0.5, RM031:0.5, RM027:0.5, PK012:0.5 };
+const isEst = i => { const L = i.lv || i; return EST_LV[i.id] !== undefined && nz(L.min) && Number(L.min) === EST_LV[i.id]; };
+Object.assign(TXT.en, { estTag:m=>`low at ${m} (ESTIMATE)`, estNote:'The low level is an ESTIMATE from your daily counts. Type the right number and save.' });
+Object.assign(TXT.zh, { estTag:m=>`最低 ${m}（估计）`, estNote:'最低量是按每天盘点估计的。请填正确的数字再保存。' });
 const nz = v => v !== '' && v !== undefined && v !== null;
 const lvLink = (i, u) => ` · <a href="#" onclick="openLevels('${esc(i.id)}');return false">${T('setLv')}</a>`;   // level details stay inside "Set levels" (less clutter)
 const isSat = () => new Date().getDay() === 6;
@@ -1927,7 +1953,7 @@ function openLevels(id){
   // Saturday (weekend) levels for noodles and daily-count items; Jinjang Stock items (made / bought) use the same levels every day
   const noodle = !!((SK && SK.items.find(x => x.id === id && x.grp === 'Noodle')) || (DV && DV.items.find(x => x.id === id && (x.sg === 'Noodle' || x.dj)))
     || (DATA && DATA.items && DATA.items.find(x => x.id === id)));
-  $('#sTitle').textContent = T('lvTitle', itemName(i)); $('#sText').textContent = noodle ? T('lvNote') : T('lvNote1');
+  $('#sTitle').textContent = T('lvTitle', itemName(i)); $('#sText').textContent = (isEst(i) ? T('estNote') + ' ' : '') + (noodle ? T('lvNote') : T('lvNote1'));
   $('#sList').innerHTML = noodle ? `<div class="lvh">${T('lvWd')}</div>${f('min', T('lvMin'))}${f('rq', T('lvRq'))}${f('par', T('lvPar'))}
     <div class="lvh">${T('lvSat')}</div>${f('smin', T('lvMin'))}${f('sq', T('lvRq'))}${f('spar', T('lvPar'))}`
     : `${f('min', T('lvMin'))}${f('rq', T('lvRq'))}${f('par', T('lvPar'))}`;
