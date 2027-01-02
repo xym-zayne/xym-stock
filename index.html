@@ -236,6 +236,39 @@ header button.hmenu.on{border-color:var(--brand);color:var(--brand)}
 .nc .nkeys{position:relative;z-index:1;box-shadow:0 -5px 10px rgba(29,29,27,.1)}
 /* v141: no black blocks on staff screens (Zayne 3 Jan 2027): brand red = chosen, green = go / done */
 body.stf .tab.on,body.stf .chip.on{background:#b5462f;border-color:#b5462f;color:#fff}body.stf .toast,body.stf .undo{background:#8a3422}
+
+/* v142: Owner / View-only screens */
+body.own{--brand:#b5462f;--line:#e4dfd5;--muted:#625e56}
+body.own .tab.on,body.own .chip.on{background:#b5462f;border-color:#b5462f;color:#fff}body.own .toast,body.own .undo{background:#8a3422}
+body.own #app{max-width:720px;margin:0 auto}body.own header h1{font-size:21px;font-weight:700}body.own .qty:focus{border-color:#b5462f}body.own .srow.tot{border-top:2px solid #b5462f}
+body.own .list,body.own .card,body.own .idle{border-radius:16px;margin-left:12px;margin-right:12px}body.own .group{text-transform:none;letter-spacing:0;font-size:16px;font-weight:700;color:#8a3422;margin:16px 16px 6px}
+body.own .btn{border-radius:12px;min-height:48px}body.own .spacer{height:170px}body.own .meta a,body.own .more{color:#b5462f}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:#fff;border-top:1px solid #e0dcd3;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.bnav .tab{position:relative;flex:1;max-width:140px;min-height:54px;border:0;border-radius:12px;background:none!important;color:#625e56!important;padding:4px 0;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}.bnav .tab.on{color:#b5462f!important}.bnav .tab.on svg{background:#f7e4dc;box-shadow:0 0 0 4px #f7e4dc;border-radius:6px}.bnav .badge{position:absolute;top:0;left:calc(50% + 8px)}
+body.own:has(.bnav) footer{bottom:calc(63px + env(safe-area-inset-bottom));border-bottom:0;padding-bottom:10px}body.own:has(.bnav) .toast{bottom:150px}body.own:has(.bnav) .undo{bottom:146px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.tile{display:block;text-align:left;font:inherit;color:#1d1d1b;background:#fff;border:1px solid #e0dcd3;border-radius:16px;padding:14px;min-height:134px}.tile.w2{grid-column:span 2;min-height:0}.tile em{display:block;font-style:normal;font-size:15.5px;font-weight:600;color:#57544d}.tile strong{display:block;font-size:38px;line-height:1.15;font-weight:800;margin:4px 0}.tile.hot{background:#fdf1ec;border-color:#e9bfb1}.tile.hot strong{color:#b5462f}.tile .nm{display:flex;flex-direction:column;font-size:14.5px;line-height:1.35;color:#57544d;overflow-wrap:anywhere}
+.tm{width:100%;display:grid;grid-template-columns:78px 1fr 74px;align-items:center;gap:10px;min-height:48px;border:0;border-top:1px solid #eee9df;background:none;font:inherit;color:inherit;text-align:left;padding:6px 0}.tile em+.tm{border-top:0}.tm span{text-align:right;font-weight:700}.tm small{display:none}.tm.ok span{color:#1f5f3c}
+.bar{display:block;height:10px;border-radius:5px;background:#ece8de;overflow:hidden}.bar i{display:block;height:100%;background:#1f5f3c;border-radius:5px}
+.quick{display:flex;gap:10px;padding:0 12px}.quick button{flex:1;min-height:66px;border:1px solid #e0dcd3;border-radius:16px;background:#fff;color:#1d1d1b;font-size:20px;padding:6px 2px}.quick span{display:block;font-size:13.5px;font-weight:600}
+.seg{display:flex;gap:4px;margin:12px 12px 0;padding:4px;border-radius:14px;background:#ebe6db}.seg button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;color:#57544d;font-size:16px;font-weight:600}.seg button.on{background:#fff;color:#b5462f;box-shadow:0 1px 3px rgba(60,40,20,.16)}
+.ctl{display:flex;align-items:center;gap:8px;padding:10px 12px 0}.ctl .chips{flex:1;min-width:0;padding:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ctl .chip{flex:none;min-height:40px;color:#1d1d1b;font-weight:600}.ctl .chip small{font-weight:400}.ic{flex:none;width:44px;height:44px;border:1px solid #e0dcd3;border-radius:12px;background:#fff;color:#1d1d1b;font-size:18px;padding:0;display:flex;align-items:center;justify-content:center}.ic.on{color:#b5462f;border-color:#b5462f}
+.ctl+.tools{padding:10px 12px 0}.bsync{padding:0 16px;color:#a33a1f;font-size:15px;font-weight:600}.ctl~#body>.list:first-child{margin-top:10px}
+.bl{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px;border-top:1px solid #eee9df;border-left:6px solid transparent;cursor:pointer;background:#fff}.list>.bl:first-child,.list>.us:first-child .bl{border-top:0}.bl.dn{border-left-color:#1f5f3c}.bl.ht{border-left-color:#b5462f}
+.bl .x{flex:1;min-width:0}.bl .x b{display:block;font-size:18px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}.bl .x small{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:14px;color:#57544d;margin-top:2px}.bl .x small .od{color:#a65f00}
+.bl .q{flex:none;min-width:44px;text-align:right;font-size:25px;font-weight:800}.bl .q.od{color:#8d887d}
+.bl .u,.bnum .u{flex:none;width:66px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:#ece8de;color:#1d1d1b;font-size:20px;font-weight:700;line-height:1.1}.bl .u:not(:has(small)),.bnum .u:not(:has(small)){font-size:14.5px}.bl .u small{font-size:12px;font-weight:700}
+.tg{display:inline-block;padding:1px 8px;border-radius:8px;font-size:13.5px;font-weight:700}.tg.lo{background:#f9ddd3;color:#9b2f18}.tg.gr{background:#ece8de;color:#57544d}.tg.bl{background:#e3eefa;color:#1f5fa8;display:inline-block;min-height:0;padding:1px 8px;border:0}.tg.or{background:#fdebcf;color:#8a5200}
+.m1{flex:none;width:50px;height:46px;border:1px solid #cfc9bd;border-radius:10px;background:#fff;color:#1d1d1b;font-size:18px;font-weight:700}
+.lnk{display:block;margin:14px auto 0;min-height:44px;border:0;background:none;color:#b5462f;font-size:16px;font-weight:600;text-decoration:underline}
+.bnum{display:flex;gap:10px;align-items:stretch;margin:2px 0 12px}.bnum input,.bnum strong{flex:1;min-width:0;height:64px;border:2px solid #b5462f;border-radius:14px;text-align:center;font-size:32px;font-weight:800;color:#1d1d1b;background:#fff;outline:0}.bnum strong{border-color:#e0dcd3;line-height:60px}.bnum input::placeholder{color:#a9a397;font-weight:600}.bnum .u{width:84px;font-size:24px}.bnum .u small{font-size:13px}
+.mebox{display:flex;align-items:center;gap:10px;margin:12px 12px 0;padding:12px 14px;border:1px solid #e0dcd3;border-radius:16px;background:#fff}.mebox>div{flex:1;min-width:0}.mebox b{font-size:19px}.mebox small{display:block;color:#57544d;font-size:15px}.mebox .bar{margin-top:6px}.mebox .btn{flex:none;padding:10px 13px;font-size:16px}
+.us summary{list-style:none}.us summary::-webkit-details-marker{display:none}.dys{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:10px 14px 12px;background:#faf8f3;border-top:1px solid #eee9df}.dys div{flex:1 0 42px;text-align:center}.dys i{display:block;width:22px;margin:0 auto;background:#b5462f;border-radius:4px 4px 0 0}.dys b{display:block;font-size:14px}.dys small{font-size:12px;color:#57544d}
+body.own .ordc .qty{height:52px;width:72px;font-size:23px;font-weight:700}body.own .ordc h3{font-size:20px;padding-top:14px}body.own .ordc .meta{font-size:15px}body.own .ordc .qin span{font-size:13.5px}body.own .ordc .msg{background:#faf3e6}body.own input[type=checkbox]{width:22px;height:22px;accent-color:#b5462f;flex:none}
+body.own .sheet{max-height:92vh;overflow-y:auto}body.own .srow.pick{min-height:44px;align-items:center}
+#noteView,#noteView .nvBar{background:#fffaf0;color:#1d1d1b}#noteView .nvBar button,#noteView .nvBar a{color:#b5462f}#noteView h1{color:#1d1d1b}#noteView .nvMeta,#noteView .nvFoot,#noteView .nvBody div.old{color:#6f6b62}
+body.own #ship,body.own .wsx{color:#1d1d1b}
+.us .bl .u{font-size:14.5px}.us .bl .u:lang(zh){font-size:20px}body.own .wsx,body.own #ship button{border-color:#e0dcd3}
 </style>
 </head>
 <body>
@@ -337,7 +370,7 @@ function whoKey(u){ u = u || {}; return u.role === 'Owner' ? 'Owner' : u.role ==
 function T(k, ...a){ const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; }
 function areaName(a){ return LANG==='zh' ? (AREA_ZH[a] || a) : a; }
 function itemName(i){ return LANG==='zh' && i.zh ? i.zh : i.name; }
-const uBoth = u => { if (ncUser()) return ncU(u)[0]; const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
+const uBoth = u => { if (ncUser() || bsOn()) return ncU(u)[0]; const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
 const zhUnits = s => String(s || '').replace(/[A-Za-z]+/g, w => (typeof UNIT_ZH !== 'undefined' && UNIT_ZH[w.toLowerCase()]) || w);
 const isViewer = () => { const u = curUser(); return u.role === 'Viewer'; };
 // View-only account: plain list – name on the left, number + unit on the right in big letters (no description)
@@ -373,13 +406,13 @@ async function load(){
     DATA = await call('getDaily', PIN); EDITS = {}; USER = DATA.user; store.set('xym_role', DATA.user.role);
     if (!JJ_COUNT_ON && DATA.user.role === 'Jinjang') return loadDeliv();
     if (MODE_SET === 'deliv' && canDeliv()) return loadDeliv();
-    if (DATA.me && DATA.me.active && MODE_SET !== 'daily' && DATA.user.role !== 'Viewer' && DATA.user.role !== 'Jinjang') { MODE = 'month'; return loadME(); }
+    if (DATA.me && DATA.me.active && MODE_SET !== 'daily' && !bsOn() && DATA.user.role !== 'Jinjang') { MODE = 'month'; return loadME(); }
     if (DATA.user.role !== 'Owner') MODE = 'daily';
     JSON.parse(store.get('xym_pending')||'[]').forEach(c => {   // still-unsent counts stay visible
       const it = DATA.items.find(x => x.row===c.row); if (!it) return;
       it.qty = c.qty===''?'':Number(c.qty); it.counted = c.qty!==''; it.at = c.qty===''?'':hhmm(); });
-    MODE = 'daily'; render();
-    if (DATA.user.role === 'Owner') prefetchOwner(); else if (DATA.user.area === 'Kitchen' || DATA.user.role === 'Jinjang') prefetchDeliv();
+    MODE = bsOn() && MODE_SET !== 'daily' && MODE_SET !== 'jjc' ? 'home' : 'daily'; if (MODE === 'home') bsLoadHome(); else render();   // v142: Owner / View-only open on Home
+    if (DATA.user.role === 'Owner' && MODE !== 'home') prefetchOwner(); else if (DATA.user.area === 'Kitchen' || DATA.user.role === 'Jinjang') prefetchDeliv();
     setTimeout(prefetchReports, 4000);   // Owner / View-only: reports ready before ☰ is opened
   }
   catch(e){
@@ -442,6 +475,7 @@ let GROUP_SET = false, DSCOPE = 'bsd';   // Owner / View-only: 'bsd' = Daily tab
 const inScope = i => (DATA.user.role === 'Jinjang' || (DSCOPE === 'jj') === !!i.jj) && (JJ_COUNT_ON || !i.jj);
 function render(){
   if (ncUser()) return ncRender();   // v140: staff screens
+  if (bsOn()) return bsDaily();   // v142: owner screens
   const u = DATA.user, owner = u.role === 'Owner' || u.role === 'Viewer';
   if (u.role === 'Viewer' && !GROUP_SET && GROUP === 'All' && DATA.items.some(i => i.group === 'Kitchen')) GROUP = 'Kitchen';   // View-only: Kitchen first, tap Bar etc. to change
   const groups = [...new Set(DATA.items.filter(inScope).map(i => i.group))];
@@ -494,6 +528,7 @@ async function copyNote(){ const t = noteText(); try { await navigator.clipboard
   toast(T('copied')); }
 
 function drawList(){
+  if (bsOn()) return $('#body') && bsDaily();
   const f = FILTER.toLowerCase(); OPEN_ORD = openOrd();
   const items = DATA.items.filter(i => inScope(i) && (GROUP==='All' || DSCOPE==='jj' || i.group===GROUP) &&
     (!f || (i.name+' '+i.zh+' '+i.id+' '+i.hint+' '+i.hintZh).toLowerCase().includes(f)))
@@ -523,6 +558,7 @@ function drawList(){
 }
 
 function updateFooter(){
+  if (bsOn()) { $('#prog').textContent = ''; return; }
   const n = Object.keys(EDITS).length;
   const sc = DATA.items.filter(inScope), done = sc.filter(i => i.counted).length;
   $('#prog').textContent = T('prog', done, sc.length) + (n ? T('unsaved', n) : '');
@@ -648,6 +684,7 @@ function canDeliv(){ const u = curUser(); return u.role === 'Owner' || u.role ==
 function tabsHtml(){
   const u = curUser(), b = (m, t) => `<button class="tab ${MODE===m?'on':''}" onclick="setMode('${m}')">${t}</button>`;
   document.body.classList.toggle('stf', ncUser()); document.body.classList.toggle('ro', u.role === 'Viewer');   // view-only account: nothing can be typed or tapped to change
+  document.body.classList.toggle('own', bsOn()); if (bsOn()) return bsNav();   // v142
   const menu = '';   // ☰ menu moved to the top-left of the header (menuBtn)
   if (u.role === 'Viewer') return `<div class="tabs">${b('daily',T('daily'))}${JJ_COUNT_ON ? b('jjc',T('jjTab')) : ''}${b('month',T('month'))}${b('order',T('order'))}${b('deliv',T('deliv'))}${b('stock',T('stockTab'))}</div><div class="robar">👁 ${T('viewOnly')}</div>`;
   if (u.role === 'Owner') return `<div class="tabs">${b('daily',T('daily'))}${JJ_COUNT_ON ? b('jjc',T('jjTab')) : ''}${b('month',T('month'))}${b('order',T('order'))}${b('deliv',T('deliv') + delivBadge())}${b('stock',T('stockTab'))}${menu}</div>`;
@@ -664,7 +701,7 @@ function tabsHtml(){
   return '';
 }
 let MSTACK = [], NOSTACK = false;
-function setMode(m){ if (typeof SUSE !== 'undefined' && Object.keys(SUSE).length) flushUse(); MODE_SET = m; MODE = m; FILTER = ''; if (m==='month') loadME(); else if (m==='order') loadOrders(); else if (m==='deliv') loadDeliv(); else if (m==='stock') loadStock(); else if (m==='usage') loadUsage(); else if (m==='dlog') loadDlog(); else { DSCOPE = m === 'jjc' ? 'jj' : 'bsd'; showDaily(); } }
+function setMode(m){ if (m === 'home') { MODE_SET = ''; FILTER = ''; return bsLoadHome(); } if (typeof SUSE !== 'undefined' && Object.keys(SUSE).length) flushUse(); MODE_SET = m; MODE = m; FILTER = ''; if (m==='month') loadME(); else if (m==='order') loadOrders(); else if (m==='deliv') loadDeliv(); else if (m==='stock') loadStock(); else if (m==='usage') loadUsage(); else if (m==='dlog') loadDlog(); else { DSCOPE = m === 'jjc' ? 'jj' : 'bsd'; showDaily(); } }
 // Daily tab: show what we already have straight away, refresh quietly behind it
 async function showDaily(){
   if (!DATA) return load();
@@ -742,6 +779,7 @@ async function loadME(){
 
 function renderME(){
   if (ncUser()) return ncRender();   // v140: staff screens
+  if (bsOn()) return bsME();
   const u = MD.user, owner = u.role === 'Owner', me = MD.me;
   const locs = [...new Set(MD.items.map(i => i.loc))].sort((a,b) => LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b));
   if (MLOC !== 'All' && !locs.includes(MLOC)) MLOC = 'All';
@@ -767,6 +805,7 @@ function renderME(){
 }
 
 function drawME(){
+  if (bsOn()) return $('#body') && bsME();
   const f = FILTER.toLowerCase(), on = MD.me.active;
   const coll = LANG==='zh' ? 'zh-Hans-CN-u-co-pinyin' : 'en';
   const items = MD.items.filter(i => (MLOC==='All' || i.loc===MLOC) &&
@@ -796,6 +835,7 @@ function drawME(){
   footME();
 }
 function footME(){
+  if (bsOn()) { $('#prog').textContent = ''; return; }
   const n = Object.keys(MEDITS).length, done = MD.items.filter(i => i.counted).length;
   $('#prog').textContent = T('meProg', done, MD.items.length) + (n ? T('unsaved', n) : '');
   $('#save').disabled = n === 0; $('#save').textContent = n ? T('saveN', n) : T('save');
@@ -804,7 +844,7 @@ function footME(){
 const meFar = (i, q) => q !== '' && i.hi !== undefined && (Number(q) >= i.hi || (i.lo !== undefined && Number(q) <= i.lo));
 function meFarRow(i, q){ const h = itemHint(i);
   return `<div class="srow"><span>${esc(itemName(i))} <span class="sub">${esc(locName(i))}</span>${h ? `<br><span class="sub">${esc(h)}</span>` : ''}</span><span style="text-align:right;white-space:nowrap"><b>${esc(q)} ${esc(uBoth(i.uom))}</b><br><span class="sub">${T('last')}: ${esc(i.prev)}</span></span></div>`; }
-function meFarFix(row){ closeSum(); const el = document.querySelector(`.qty[data-row="${row}"]`); if (el) { el.scrollIntoView({ block:'center' }); el.focus(); el.select(); } }
+function meFarFix(row){ closeSum(); if (bsOn()) { const v = MEDITS[row]; MEDITS = {}; return bsItem('m', row, v); } const el = document.querySelector(`.qty[data-row="${row}"]`); if (el) { el.scrollIntoView({ block:'center' }); el.focus(); el.select(); } }
 function saveME(ok){
   const changes = Object.keys(MEDITS).map(r => { const it = MD.items.find(x => x.row===Number(r)); return { row:it.row, pid:it.pid, qty:MEDITS[r] }; });
   if (changes.find(c => c.qty !== '' && isNaN(Number(c.qty)))) { toast(T('numbers')); return; }
@@ -887,7 +927,7 @@ function prefetchOwner(){
 }
 function prefetchDeliv(){ setTimeout(() => call('getDeliveries', PIN).then(d => { if (DPEND) return; remember('deliv', d); if (MODE !== 'deliv') DV = d; showBadge(); }).catch(()=>{}), 1500); }
 // keep the red count on the Deliveries tab up to date while on other tabs
-function showBadge(){ setTimeout(ordRefresh, 0); const t = [...document.querySelectorAll('.tab')].find(x => (x.getAttribute('onclick')||'').includes("'deliv'")); if (t) t.innerHTML = T('deliv') + delivBadge(); }
+function showBadge(){ setTimeout(ordRefresh, 0); if (bsOn()) return bsBadge(); const t = [...document.querySelectorAll('.tab')].find(x => (x.getAttribute('onclick')||'').includes("'deliv'")); if (t) t.innerHTML = T('deliv') + delivBadge(); }
 let BADGE_TICK = 0;
 function badgeRefresh(){ if (MODE === 'deliv' || !canDeliv() || curUser().role === 'Jinjang' || false) return;
   call('getDeliveries', PIN).then(d => { if (DPEND) return; remember('deliv', d); if (MODE !== 'deliv') { DV = d; showBadge(); } }).catch(()=>{}); }
@@ -1174,6 +1214,7 @@ function renderDeliv(){
 }
 const shownLine = o => l => o.status === 'Requested' || o.status === 'Cancelled' || Number(l.sent) > 0 || (l.recv !== '' && Number(l.recv) > 0);   // once sent, 0 lines are hidden
 function doRow(o, hot){
+  if (bsOn()) return bsDO(o, hot);
   const n = o.lines.filter(shownLine(o)).length, t = o.status === 'Received' ? o.receivedAt : o.status === 'Sent' ? o.sentAt : o.createdAt;
   return `<div class="row drow" onclick="openDO('${esc(o.id)}')"><div class="info">
     <div class="name" style="color:${hot?'var(--brand)':'var(--ink)'}">${esc(o.id)} · ${T(o.self ? 'dSelf' : String(o.id).indexOf('RQ-') === 0 ? 'rq' + o.dir : 'd'+o.dir)}</div>
@@ -1211,9 +1252,9 @@ function newLine(i, fill, zero){   // zero: start at 0 when the need is unknown 
 function stockInfo(i){
   if (!i || DVIEW.mode !== 'order') return '';
   const cu = (i.cu || '').toLowerCase(), parts = [];
-  parts.push(i.onHand === '' || i.onHand === undefined ? `<span style="color:var(--red)">${T('notCounted')}</span>` : `${T('onHand')} ${esc(i.onHand)} ${esc(cu)}${i.at ? ' ('+esc(i.at)+')' : ''}`);
+  parts.push(i.onHand === '' || i.onHand === undefined ? `<span style="color:var(--red)">${T('notCounted')}</span>` : `${T('onHand')} ${esc(i.onHand)} ${esc(uName(cu))}${i.at ? ' ('+esc(i.at)+')' : ''}`);
   const need = needOf(i);
-  if (need !== '') parts.push(need > 0 ? `<b>${T('need')} ${+need.toFixed(2)} ${esc(cu)}</b>` : `<span class="ok">${T('enough')} ✓</span>`);
+  if (need !== '') parts.push(need > 0 ? `<b>${T('need')} ${+need.toFixed(2)} ${esc(uName(cu))}</b>` : `<span class="ok">${T('enough')} ✓</span>`);
   return parts.join(' · ');
 }
 // group of an order line: Daily (Kitchen daily count) / Jinjang-made / Bought-in / Noodle / Other
@@ -1230,7 +1271,7 @@ function renderNew(){
     ${withKg && DLINES.some(l => l.wt) ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('weighHint')}</b></div>` : ''}${m==='order' ? `<div class="cmeta" style="padding:8px 14px 0"><b>${T('blankHint')}</b></div>` : ''}${m==='order' && DLINES.some(l => isNdl(l.id)) ? `<label class="cmeta" style="display:flex;gap:8px;align-items:center;padding:10px 14px 0;color:var(--brand)"><input type="checkbox" ${ndOn() ? 'checked' : ''} onchange="NDV=this.checked"> <b>${T('ndVendor')}</b></label>` : ''}
     <div class="list" style="margin-top:10px">${DLINES.map((l, k) => `${many && (k === 0 || lineGrp(DLINES[k-1].id) !== lineGrp(l.id)) ? `<div class="lgh">${esc(grpLabel(lineGrp(l.id), LANG === 'zh'))}</div>` : ''}<div class="swrap"><button class="bin" aria-label="remove">✕</button><div class="row" data-sw="${k}"><div class="info"><div class="name">${lineName(l)}</div>
       <div class="meta">${m==='order' ? stockInfo(l.info) : (l.wt ? T('weighed') : esc(l.unit))}${m!=='order' || !DV.items.find(i => i.id===l.id && i.def) ? ` · <a href="#" onclick="DLINES.splice(${k},1);renderNew();return false">${T('remove')}</a>` : ''}</div></div>
-      <div class="qins">${qtyBox(`data-k="${k}" data-f="qty"`, l.unit, l.qty, m==='order' ? T('jjPh') : '')}${withKg && l.wt ? kgBox(`data-k="${k}" data-f="kg"`, l.kg) : ''}</div></div></div>`).join('') || `<div class="empty">${T(m==='order' && DVIEW.auto ? 'nothingNeed' : 'addSome')}</div>`}</div>
+      <div class="qins">${qtyBox(`data-k="${k}" data-f="qty"`, uName(l.unit), l.qty, m==='order' ? T('jjPh') : '')}${withKg && l.wt ? kgBox(`data-k="${k}" data-f="kg"`, l.kg) : ''}</div></div></div>`).join('') || `<div class="empty">${T(m==='order' && DVIEW.auto ? 'nothingNeed' : 'addSome')}</div>`}</div>
     <div class="tools"><input id="dnote" placeholder="${T('note')}" value="${esc(DNOTE)}"></div><div class="spacer"></div>
     <footer><div class="prog" id="prog"></div><button class="btn save" id="dsub" onclick="submitNew()">${T(m==='order'?'submitOrder':m==='request'?'submitReq':m==='jjsend'?'submitJJSend':'submitSend')}</button></footer>`;
   document.querySelectorAll('#app .qty').forEach(inp => inp.addEventListener('input', e => { DLINES[e.target.dataset.k][e.target.dataset.f] = e.target.value.trim(); footNew(); }));
@@ -1397,21 +1438,21 @@ function renderDO(){
     const v = l.line in DVIEW.q ? DVIEW.q[l.line] : base, vk = l.line in DVIEW.k ? DVIEW.k[l.line] : baseKg;
     const st = send && o.dir === 'JB' ? DV.items.find(i => i.id === l.id) : null;
     const nums = [l.decide && l.req==='' ? `<b style="color:var(--brand)">${T('jjDecide')}</b>` : '',
-      st ? `BSD ${T('onHand')} ${st.onHand === '' || st.onHand === undefined ? '–' : esc(st.onHand) + ' ' + esc(st.cu)}${st.at ? ' ('+esc(st.at)+')' : ''}` : '',
+      st ? `BSD ${T('onHand')} ${st.onHand === '' || st.onHand === undefined ? '–' : esc(st.onHand) + ' ' + esc(uName(st.cu))}${st.at ? ' ('+esc(st.at)+')' : ''}` : '',
       l.req!==''?`${T('req')} ${fmtQ(l.req, l.unit)}`:'', l.sent!==''?`${T('sentQ')} ${fmtQ(l.sent, l.unit, l.sentKg)}`:'', l.recv!==''?`${T('recvQ')} ${fmtQ(l.recv, l.unit, l.recvKg)}`:''].filter(Boolean).join(' · ');
     const money = own && l.amount !== undefined && l.amount !== '' ? ` · RM ${Number(l.amount).toFixed(2)}` : (own && l.price !== '' && l.price !== undefined ? ` · @RM ${Number(l.price).toFixed(2)}/${l.wt?'kg':esc(l.unit)}` : '');
     if (!send && !recv && !edit) {   /* nothing to do on this order: big final number on the right, weight only as small text */
       const fq = l.recv !== '' && l.recv !== undefined ? l.recv : l.sent !== '' && l.sent !== undefined ? l.sent : l.req, fk = l.recv !== '' && l.recv !== undefined ? l.recvKg : l.sentKg;
       const sm = [fk !== '' && fk !== undefined && fk !== null ? esc(fk) + ' kg' : '', money.replace(/^ · /, '')].filter(Boolean).join(' · ');
       return `<div class="row"><div class="info"><div class="name">${lineName(l)}${l.added?' <span class="sub">+</span>':''}</div>${sm ? `<div class="meta">${sm}</div>` : ''}</div>
-        <div class="bigq">${fq === '' || fq === undefined ? (l.decide ? '?' : '–') : esc(fq)}<small>${esc(l.unit)}</small></div></div>`;
+        <div class="bigq">${fq === '' || fq === undefined ? (l.decide ? '?' : '–') : esc(fq)}<small>${esc(uName(l.unit))}</small></div></div>`;
     }
     return `<div class="row"><div class="info"><div class="name">${lineName(l)}${l.added?' <span class="sub">+</span>':''}</div>
       <div class="meta">${nums || esc(l.unit)}${money}</div></div>
-      ${send || recv || edit ? `<div class="qins">${qtyBox(`data-line="${esc(l.line)}" data-f="q"`, l.unit, v)}${l.wt ? kgBox(`data-line="${esc(l.line)}" data-f="k"`, vk) : ''}</div>` : ''}</div>`; }).join('') +
+      ${send || recv || edit ? `<div class="qins">${qtyBox(`data-line="${esc(l.line)}" data-f="q"`, uName(l.unit), v)}${l.wt ? kgBox(`data-line="${esc(l.line)}" data-f="k"`, vk) : ''}</div>` : ''}</div>`; }).join('') +
     DVIEW.extra.map((l, k) => `<div class="row"><div class="info"><div class="name">${lineName(l)} <span class="sub">+</span></div>
       <div class="meta">${l.wt ? T('weighed') : esc(l.unit)} · <a href="#" onclick="DVIEW.extra.splice(${k},1);renderDO();return false">${T('remove')}</a></div></div>
-      <div class="qins">${qtyBox(`data-k="${k}" data-f="qty"`, l.unit, l.qty)}${l.wt ? kgBox(`data-k="${k}" data-f="kg"`, l.kg) : ''}</div></div>`).join('');
+      <div class="qins">${qtyBox(`data-k="${k}" data-f="qty"`, uName(l.unit), l.qty)}${l.wt ? kgBox(`data-k="${k}" data-f="kg"`, l.kg) : ''}</div></div>`).join('');
   const total = own && o.status === 'Received' ? o.lines.reduce((a, l) => a + (Number(l.amount)||0), 0) : null;
   const info = [stName(o.status, o), `${T('by')} ${esc(areaName(o.createdBy))} ${esc(o.createdAt)}`, o.sentAt ? `${T('sentAt')} ${esc(o.sentAt)}` : '', o.receivedAt ? `${T('sReceived')} ${esc(o.receivedAt)}` : ''].filter(Boolean).join(' · ');
   const act = rep ? `<button class="btn save" id="dsub" onclick="doReport()">${T('repSend')}</button>` : edit ? `<button class="btn save" id="dsub" onclick="doEdit()">${T('saveEdit')}</button>` : send ? `<button class="btn save" id="dsub" onclick="doSend()">${T('markSent')}</button>` : recv ? `<button class="btn save" id="dsub" onclick="doRecv()">${T('markRecv')}</button>` : '';
@@ -1756,7 +1797,7 @@ function wsBox(){ let m = document.getElementById('wsv');
   m.style.display = 'block'; return m; }
 function wsClose(){ const m = document.getElementById('wsv'); if (m) { m.style.display = 'none'; m.innerHTML = ''; } WS = null; WL = null; }
 function wsHead(t){ return `<div style="position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px">
-  <h1 style="flex:1;margin:0;font-size:19px">🗑 ${t}</h1><button onclick="wsClose()" aria-label="Close" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:24px;line-height:1;font-weight:700">✕</button></div>`; }
+  <h1 style="flex:1;margin:0;font-size:19px">🗑 ${t}</h1><button onclick="wsClose()" aria-label="Close" style="width:44px;height:44px;border-radius:12px;border:1px solid #e0dcd3;background:#fff;font-size:24px;line-height:1;font-weight:700">✕</button></div>`; }
 function wsAmt(uom, q){ uom = String(uom).toUpperCase(); if (uom === 'KG') return Math.round(q * 10000) / 10 + ' g'; if (uom === 'LTR') return Math.round(q * 1000) + ' ml'; if (uom === 'ML') return Math.round(q) + ' ml'; return (Math.round(q * 1000) / 1000) + (wsZh() ? ' 个' : ' pcs'); }
 function wsUnitIn(uom){ uom = String(uom).toUpperCase(); return uom === 'KG' ? 'g' : (uom === 'LTR' || uom === 'ML') ? 'ml' : (wsZh() ? '个' : 'pcs'); }
 function wsItem(n){ return (WM && WM.items.find(x => x.item === n)) || { item: n, zh: '', uom: '', price: 0 }; }
@@ -1932,13 +1973,13 @@ Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`�
 Object.assign(TXT.en, { farT:'⚠ Is this right?', farX:'Very different from last month. Check the number and the unit (carton or pack?).', farYes:'Yes, save', farOwn:n=>`Far from last month · ${n}` });
 Object.assign(TXT.zh, { farT:'⚠ 数量对吗？', farX:'和上个月差很多。请检查数量和单位（箱还是包？）。', farYes:'对，保存', farOwn:n=>`和上个月差很多 · ${n}` });
 let ACCTS = null;
-const APP_V = 'v141';
+const APP_V = 'v142';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
 async function manualRefresh(btn){
   if (btn) btn.classList.add('spin'); runOutbox();
-  const f = { daily: refreshDaily, month: refreshME, order: refreshOrders, deliv: refreshDeliv, stock: refreshStock }[MODE];
+  const f = { daily: refreshDaily, month: refreshME, order: refreshOrders, deliv: refreshDeliv, stock: refreshStock, home: bsRefresh }[MODE];
   try { if (f) await f(); badgeRefresh(); toast(T('refreshed')); } catch(e){ toast(String(e.message||e)); }
   document.querySelectorAll('header .rf').forEach(b => b.classList.remove('spin'));
 }
@@ -2075,7 +2116,7 @@ const isNdl = id => { const i = DV && DV.items ? DV.items.find(y => y.id === id)
 const skipNoodle = i => noNoodleDay() && (i.grp === 'Noodle' || i.sg === 'Noodle');
 const pageOf = i => grpOf(i) === 'Noodle' ? 'Noodle' : 'Jinjang';
 let ADDG = 'Jinjang';   // + Add item on the Jinjang page: into Jinjang-made or Bought-in
-const uName = u => ncUser() ? ncU(u)[0] : LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
+const uName = u => ncUser() || bsOn() ? ncU(u)[0] : LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
 const isBoss = () => curUser().role === 'Owner' && !store.get('xym_owner');
 const stockNeed = i => i.qty === '' ? 0 : needQty(i.qty, i, true);
 async function loadStock(){
@@ -2091,7 +2132,7 @@ async function refreshStock(){
     const ch = JSON.stringify(d.items) !== JSON.stringify(SK && SK.items); SK = remember('stock', d); if (ch) redraw(renderStock); } catch(e){}
 }
 function setSGrp(g){ SGRP = g; try { localStorage.setItem('xym_sgrp', g); } catch(e){} renderStock(); window.scrollTo(0, 0); }
-function renderStock(){ OPEN_ORD = openOrd();
+function renderStock(){ if (bsOn()) return bsStock(); OPEN_ORD = openOrd();
   const u = curUser(), who = whoKey(u), boss = isBoss();
   const items = SK.items.filter(i => pageOf(i) === SGRP).sort((a, b) => (grpOf(a) === 'Bought') - (grpOf(b) === 'Bought')), nAll = SK.items.filter(i => stockNeed(i) > 0).length;
   const two = SGRP === 'Jinjang';
@@ -2258,7 +2299,7 @@ function renderDlog(){
   if (z.loading) body = `<div class="empty">${T('loading')}</div>`;
   else if (z.error) body = `<div class="empty">${esc(z.error)}</div>`;
   else { const by = {}; (z.rows || []).forEach(r => { const g = r.grp || r.who || ''; (by[g] = by[g] || []).push(r); });
-    body = Object.keys(by).sort().map(g => `<div class="group">${esc(areaName(g))} · ${by[g].length}</div><div class="list">${by[g].map(r =>
+    body = Object.keys(by).sort().map(g => `<div class="group">${esc(areaName(g))} · ${by[g].length}</div><div class="list">${by[g].map(r => bsOn() ? bsLine({ name:itemName(r), sub:itemSub(r), unit:r.unit, q:r.qty, old:!!r.carry, note:r.carry ? esc(r.carry.slice(8,10)+'/'+r.carry.slice(5,7)) : esc(r.t) }) :
       `<div class="row"><div class="info"><div class="name">${lineName(r)}</div><div class="meta">${r.carry ? esc(r.carry.slice(8,10)+'/'+r.carry.slice(5,7)) : esc(r.t)} · ${esc(areaName(r.who))}</div></div>
         <div class="bigq">${esc(r.qty)}<small>${esc(uName(r.unit))}</small></div></div>`).join('')}</div>`).join('')   /* v105 (Zayne): simply the last saved number of every item */ || `<div class="empty">${T('dlogNone')}</div>`; }
   $('#app').innerHTML = `<header><h1>${T('dlogT')}</h1><button class="hmenu hx" onclick="closeUsage()" aria-label="Close">✕</button></header>${chips}${body}<div class="spacer"></div>`;
@@ -2279,7 +2320,7 @@ function renderUsage(){
   else {
     const g = i => i.kind === 'stock' ? 'g' + (i.grp === 'Noodle' ? 'Noodle' : i.grp === 'Bought' ? 'Bought' : 'Jinjang') : 'daily', order = ['daily', 'gJinjang', 'gBought', 'gNoodle'];
     const by = {}; UZ.items.forEach(i => (by[g(i)] = by[g(i)] || []).push(i));
-    body = order.filter(k => by[k]).map(k => `<div class="group">${T(k)} · ${by[k].length}</div><div class="list">${by[k].map(i => { const un = esc(uName(i.unit));
+    body = order.filter(k => by[k]).map(k => bsOn() ? `<div class="group">${T(k)}</div><div class="list">${bsUsage(by[k])}</div>` : `<div class="group">${T(k)} · ${by[k].length}</div><div class="list">${by[k].map(i => { const un = esc(uName(i.unit));
       return `<div class="row"><div class="info"><div class="name">${lineName(i)}</div>
         <div class="meta">${T('uWd')} <b>${f(i.wd)}</b> ${un}${i.sat !== '' ? ` · ${T('uSat')} <b>${f(i.sat)}</b>` : ''} · ${T('uTot', f(i.total), un, i.nd)}</div>
         <div class="meta" style="font-size:13px">${i.days.map(([d, v]) => `${d.slice(8,10)}/${d.slice(5,7)}: ${f(v)}`).join(' · ')}</div></div></div>`; }).join('')}</div>`).join('')
@@ -2535,6 +2576,131 @@ async function nwSave(){ if (!NW.reason || !NW.photo || NW.busy) return; const m
   catch(e){ me.busy = false; if (NW === me && NC.scr === 'w3') { ncDraw(); toast(T('notSaved') + ' ' + String(e.message || e)); } } }
 function ncWd(){ ncBox(`<div class="nbody" data-w="1"><div class="okk"><div class="c">✓</div><h1>${L1('已保存', 'Saved')}</h1><p>${nwWhat()}</p></div><button class="sec" onclick="ncWaste()">${L1('还有别的', 'Another one')}</button><button class="pri" onclick="ncHome()">${L1('好了', 'Done')}</button></div>`); }
 
+
+// ================= v142: new Owner / View-only screens (Zayne 3 Jan 2027: "not only their view need to upgrade, ours too") =================
+// Home with tiles, 5 buttons at the bottom, big clear units, few words. Tap an item for everything about it (count, low level, photo, remove).
+// Orders, levels, deliveries and reports keep their old logic; only the look is new. Supplier messages are not touched.
+const bsOn = () => { const r = curUser().role; return r === 'Owner' || r === 'Viewer'; };
+const bsBoss = () => curUser().role === 'Owner';
+let BS = { low:false, find:false };
+const BS_I = { home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', daily:'<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 14l2 2 4-4"/>', order:'<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>', deliv:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>', stock:'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>', find:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>' };
+const bsIco = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${BS_I[k]}</svg>`;
+function bsNav(){
+  const cur = ['daily', 'jjc', 'month'].includes(MODE) ? 'daily' : MODE;
+  const b = (m, t, n) => `<button class="tab ${cur === m ? 'on' : ''}" onclick="bsGo('${m}')">${bsIco(m)}<span>${t}</span>${n || ''}</button>`;
+  return `<nav class="bnav">${b('home', L1('首页', 'Home'))}${b('daily', L1('盘点', 'Count'))}${b('order', L1('订货', 'Order'))}${b('deliv', L1('送货', 'Delivery'), delivBadge())}${b('stock', L1('库存', 'Stock'))}</nav>${curUser().role === 'Viewer' ? `<div class="robar">👁 ${T('viewOnly')}</div>` : ''}`; }
+function bsBadge(){ const n = $('.bnav'); if (n) { const h = bsNav(), d = document.createElement('div'); d.innerHTML = h; n.replaceWith(d.firstChild); } if (MODE === 'home') redraw(bsHome); }
+function bsGo(m){ BS.low = false; GROUP = 'All'; MLOC = 'All'; setMode(m === 'daily' && DATA && DATA.me && DATA.me.active ? 'month' : m); window.scrollTo(0, 0); }
+const bsHead = t => `<header>${menuBtn()}<h1>${t}</h1><button class="lang" onclick="switchLang()">${T('other')}</button><div class="who">${acctBtns()}</div></header>`;
+
+// ---- numbers used on Home and in the lists
+const bsMin = i => i.jj ? (i.jlv && nz(i.jlv.min) ? i.jlv.min : i.min) : (() => { const L = lvOf(i); return nz(L.min) ? L.min : i.min; })();
+const bsLow = i => nz(i.qty) && i.qty !== '' && nz(bsMin(i)) && bsMin(i) !== '' && Number(i.qty) <= Number(bsMin(i));
+const bsTick = i => tickOf(i.id, i.at, bsLow(i), i.so, i.jj);
+function bsSups(){ if (!OD || !OD.suppliers) return null; if (OD.bsdOff === undefined && OD.hrOff) OD.bsdOff = true; return OD.suppliers.filter(s => !s.offTomorrow && !s.orderedToday && supTotal(s) > 0); }
+const bsProg = (n, all) => `<i class="bar"><i style="width:${all ? Math.round(n / all * 100) : 0}%"></i></i>`;
+
+// ---- Home
+function bsLoadHome(){ MODE = 'home'; if (!DATA) return load(); if (!OD) OD = recall('order'); if (!MD) MD = recall('me'); if (!DV) DV = recall('deliv'); bsHome(); bsPull(); }
+async function bsPull(){ try { const b = await call('getOwnerBundle', PIN); OD = OD && Object.keys(OD).length && MODE === 'order' ? OD : b.orders; remember('order', b.orders); MD = remember('me', b.me); if (!DPEND) DV = remember('deliv', b.deliv); if (MODE === 'home') redraw(bsHome); } catch(e){} }
+async function bsRefresh(){ const d = await call('getDaily', PIN); if (d) DATA = d; await bsPull(); }
+function bsHome(){
+  OPEN_ORD = openOrd(); const it = DATA.items, grp = [...new Set(it.filter(i => !i.jj).map(i => i.group))].map(g => [areaName(g), it.filter(i => !i.jj && i.group === g), `BS.low=false;GROUP='${esc(g)}';setMode('daily')`]);
+  if (JJ_COUNT_ON && it.some(i => i.jj)) grp.push([areaName('Jinjang'), it.filter(i => i.jj), `BS.low=false;setMode('jjc')`]);
+  const lastAt = a => a.map(i => i.at).filter(Boolean).sort((x, y) => tsOf(y) - tsOf(x))[0] || '';
+  const teams = grp.map(([n, a, go]) => { const d = a.filter(i => i.counted).length; return `<button class="tm ${d === a.length ? 'ok' : ''}" onclick="${go}"><b>${esc(n)}</b>${bsProg(d, a.length)}<span>${d === a.length ? '✓ ' : ''}${d} / ${a.length}</span><small>${esc(lastAt(a))}</small></button>`; }).join('');
+  const low = it.filter(i => bsTick(i) === 'low'), me = (MD && MD.me) || (DATA && DATA.me) || {}, su = bsSups();
+  const names = a => a.slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('') + (a.length > 3 ? `<span>+${a.length - 3}</span>` : '');
+  const tile = (c, go, t, n, sub) => `<button class="tile ${c}" onclick="${go}"><em>${t}</em><strong>${n}</strong><div class="nm">${sub || ''}</div></button>`;
+  const hot = DV ? DV.list.filter(o => canSend(o) || canRecv(o) || (o.prob && !o.probOK && o.status === 'Received')).length : 0, way = DV ? DV.list.filter(o => o.status === 'Requested' || o.status === 'Sent').length : 0;
+  const day = (DV && DV.today) || DATA.today || '', come = DV ? DV.list.filter(o => o.dir === 'JB' && o.status === 'Received' && o.rday === day).length : 0;
+  const mdn = MD ? MD.items.filter(i => i.counted).length : 0;
+  $('#app').innerHTML = bsHead(L1('库存', 'Inventory')) + tabsHtml() + `<div class="bento">
+    <div class="tile w2"><em>${L1('今天盘点', 'Count today')}</em>${teams}</div>
+    ${tile(low.length ? 'hot' : '', `BS.low=true;GROUP='All';setMode(${low.length && low.every(i => i.jj) ? "'jjc'" : "'daily'"})`, L1('快没了，还没订', 'Low, not ordered'), low.length, names(low.map(itemName)))}
+    ${tile(su && su.length ? 'hot' : '', "bsGo('order')", L1('要订货', 'To order'), su ? su.length : '…', su ? names(su.map(s => s.name)) : '')}
+    ${tile(hot ? 'hot' : '', "bsGo('deliv')", hot ? L1('送货，要处理', 'Delivery, to do') : L1('今天到货', 'Arrived today'), hot || come, way ? L1(`${way} 单在等`, `${way} waiting`) : '')}
+    ${tile('', "setMode('month')", L1('月底盘点', 'Month-end'), me.active ? Math.round(mdn / Math.max(1, MD ? MD.items.length : 1) * 100) + '%' : me.next ? me.next.slice(8, 10) + '/' + me.next.slice(5, 7) : '–', me.active ? `${mdn} / ${MD ? MD.items.length : ''}` : L1('下次', 'Next'))}
+    </div><div class="quick"><button onclick="openUsage()">📊<span>${L1('用量', 'Usage')}</span></button><button onclick="openUsage('dlog')">📋<span>${L1('记录', 'Records')}</span></button><button onclick="openStatement(0)">🧾<span>${L1('账单', 'Statement')}</span></button>${bsBoss() ? `<button onclick="wsOpen()">🗑<span>${L1('报废', 'Waste')}</span></button>` : ''}</div><div class="spacer"></div>`; }
+
+// ---- one line in every list: name on the left, number + big unit on the right
+const BS_TAG = { low:['lo', '快没了', 'Low'], ord:['gr', '已订', 'Ordered'], sord:['gr', '已订', 'Ordered'], way:['bl', '在路上', 'On the way'], rcv:['bl', '已到', 'Arrived'], short:['or', '增江没货', 'Jinjang no stock'] };
+function bsTag(k, id){ const t = BS_TAG[k]; return t ? `<span class="tg ${t[0]}" onclick="event.stopPropagation();tickInfo('${k}','${esc(id)}')">${L1(t[1], t[2])}</span>` : ''; }
+function bsLine(o){ const u = ncU(o.unit);
+  return `<div class="bl ${o.done ? 'dn' : ''}" ${o.go ? `onclick="${o.go}"` : ''}><div class="x"><b>${esc(ncTidy(o.name))}</b><small>${o.sub ? `<span>${esc(ncTidy(o.sub))}</span>` : ''}${o.note ? `<span class="${o.old ? 'od' : ''}">${o.note}</span>` : ''}${o.tag || ''}</small></div>${o.mid || ''}<div class="q ${o.old ? 'od' : ''}">${o.q === '' || o.q === undefined || o.q === null ? '–' : esc(o.q)}</div><div class="u">${esc(u[0])}${u[1] && u[1] !== u[0] ? `<small>${esc(u[1])}</small>` : ''}</div></div>`; }
+const bsCmp = (a, b) => itemName(a).localeCompare(itemName(b), LANG === 'zh' ? 'zh-Hans-CN-u-co-pinyin' : 'en', { sensitivity:'base' });
+const bsHit = i => { const f = FILTER.toLowerCase(); return !f || (i.name + ' ' + i.zh + ' ' + i.id).toLowerCase().includes(f); };
+function bsSeg(){ const b = (m, t) => `<button class="${MODE === m ? 'on' : ''}" onclick="BS.low=false;FILTER='';setMode('${m}')">${t}</button>`; return `<div class="seg">${b('daily', 'BSD')}${JJ_COUNT_ON ? b('jjc', L1('增江', 'Jinjang')) : ''}${b('month', L1('月底', 'Month-end'))}</div>`; }
+function bsTools(chips, extra, fn){ return `<div class="ctl"><div class="chips">${chips}</div><button class="ic ${BS.find ? 'on' : ''}" aria-label="Search" onclick="BS.find=!BS.find;FILTER='';${fn}();const q=$('#q');if(q)q.focus()">${bsIco('find')}</button>${extra || ''}</div>${BS.find ? `<div class="tools"><input id="q" placeholder="${T('search')}" value="${esc(FILTER)}"></div>` : ''}`; }
+function bsFind(list){ const q = $('#q'); if (q) q.addEventListener('input', e => { FILTER = e.target.value; list(); }); }
+
+// ---- daily count (BSD and Jinjang)
+function bsDaily(){
+  if (MODE === 'home') return bsHome();
+  const S = DATA.items.filter(inScope), gs = [...new Set(S.map(i => i.group))], jj = DSCOPE === 'jj', nLow = S.filter(i => bsTick(i) === 'low').length; OPEN_ORD = openOrd();
+  const n = a => `${a.filter(i => i.counted).length}/${a.length}`, chip = (on, go, t, c) => `<button class="chip ${on ? 'on' : ''}" onclick="${go};bsDaily()">${t} <small>${c}</small></button>`;
+  const chips = chip(!BS.low && (jj || GROUP === 'All'), `BS.low=false;GROUP='All'`, T('all'), n(S)) + (jj || gs.length < 2 ? '' : gs.map(g => chip(!BS.low && GROUP === g, `BS.low=false;GROUP='${esc(g)}'`, esc(areaName(g)), n(S.filter(i => i.group === g)))).join('')) + (nLow || BS.low ? chip(BS.low, `BS.low=true;GROUP='All'`, L1('快没了', 'Low'), nLow) : '');
+  $('#app').innerHTML = bsHead(L1('盘点', 'Count')) + tabsHtml() + bsSeg() + bsTools(chips, !jj && S.some(i => i.group === 'Kitchen') ? `<button class="ic" aria-label="Note" onclick="openNote()">📝</button>` : '', 'bsDaily') + `<div id="prog" class="bsync"></div><div id="body"></div>${bsBoss() && !jj ? `<button class="lnk" onclick="openConfirm()">${L1('清除今天的盘点', 'Clear today’s count')}</button>` : ''}<div class="spacer"></div>`;
+  bsFind(bsList); bsList(); }
+function bsList(){
+  OPEN_ORD = openOrd(); const S = DATA.items.filter(i => inScope(i) && (GROUP === 'All' || DSCOPE === 'jj' || i.group === GROUP) && bsHit(i) && (!BS.low || bsTick(i) === 'low')), gk = i => i.jj ? 'Jinjang' : i.group, by = {};
+  S.sort(bsCmp).forEach(i => (by[gk(i)] = by[gk(i)] || []).push(i)); const ks = Object.keys(by).sort((a, b) => DATA.items.findIndex(i => gk(i) === a) - DATA.items.findIndex(i => gk(i) === b));
+  $('#body').innerHTML = ks.map(g => `${ks.length > 1 ? `<div class="group">${esc(areaName(g))}</div>` : ''}<div class="list">${by[g].map(i => bsLine({ name:itemName(i), sub:itemSub(i), unit:i.uom, q:i.qty, old:!i.counted, done:i.counted, note:i.at ? esc(i.counted ? String(i.at).slice(-5) : i.at) : '', tag:bsTag(bsTick(i), i.id), go:`bsItem('d',${i.row})` })).join('')}</div>`).join('') || `<div class="empty">${T('noItems')}</div>`; }
+
+// ---- month-end
+function bsME(){
+  if (!$('#sum').classList.contains('show')) MEDITS = {};
+  const me = MD.me, locs = [...new Set(MD.items.map(i => i.loc))].sort((a, b) => LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b)); if (MLOC !== 'All' && !locs.includes(MLOC)) MLOC = 'All';
+  const c = a => `${a.filter(i => i.counted).length}/${a.length}`, d = MD.items.filter(i => i.counted).length, dd = s => String(s || '').length >= 10 ? s.slice(8, 10) + '/' + s.slice(5, 7) : esc(s || '–');
+  const box = me.active ? `<div class="mebox"><div><b>${d} / ${MD.items.length}</b>${bsProg(d, MD.items.length)}</div>${bsBoss() ? `<button class="btn save" onclick="openSum()">${T('summary')}</button>` : ''}</div>`
+    : `<div class="mebox"><div><b>${L1('还没开始', 'Not open')}</b><small>${L1('下次 ', 'Next ')}${dd(me.next)}</small></div>${bsBoss() ? `<button class="btn ghost" onclick="openSum()">${T('summary')}</button><button class="btn ghost" onclick="startME()">${L1('现在开始', 'Start now')}</button>` : ''}</div>`;
+  const chips = ['All', ...locs].map(g => `<button class="chip ${g === MLOC ? 'on' : ''}" onclick="MLOC='${esc(g)}';bsME()">${esc(g === 'All' ? T('all') : locName(MD.items.find(i => i.loc === g)))} <small>${c(MD.items.filter(i => g === 'All' || i.loc === g))}</small></button>`).join('');
+  $('#app').innerHTML = bsHead(L1('盘点', 'Count')) + tabsHtml() + bsSeg() + box + bsTools(chips, '', 'bsME') + `<div id="prog" class="bsync"></div><div id="body"></div><div class="spacer"></div>`;
+  bsFind(bsMEList); bsMEList(); }
+function bsMEList(){
+  const S = MD.items.filter(i => (MLOC === 'All' || i.loc === MLOC) && bsHit(i)).sort(bsCmp), by = {}; S.forEach(i => (by[i.loc] = by[i.loc] || []).push(i));
+  $('#body').innerHTML = Object.keys(by).sort((a, b) => LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b)).map(l => `<div class="group">${esc(locName(by[l][0]))}</div><div class="list">${by[l].map(i => bsLine({ name:itemName(i), sub:itemSub(i), unit:i.uom, q:i.counted ? i.qty : i.last, old:!i.counted, done:i.counted, note:!i.counted && nz(i.last) && i.last !== '' ? T('last') : '', tag:i.counted && meFar(i, i.qty) ? `<span class="tg lo">${L1('差很多', 'Check')}</span>` : '', go:`bsItem('m',${i.row})` })).join('')}</div>`).join('') || `<div class="empty">${T('noItems')}</div>`; }
+
+// ---- tap an item: count, low level, photo, remove
+function bsItem(k, key, keep){
+  if (k === 'm') MEDITS = {};
+  const i = k === 's' ? SK.items.find(x => x.id === key) : (k === 'm' ? MD : DATA).items.find(x => x.row === key); if (!i) return;
+  const unit = k === 's' ? i.unit : i.uom, u = ncU(unit), boss = isBoss(), can = bsBoss() && (k !== 'm' || MD.me.active), cnt = k === 's' ? '' : i.counted ? i.qty : '', ph = k === 'm' ? (i.counted ? i.qty : i.last) : i.qty, m = k === 's' ? lvOf(i).min : bsMin(i), id = esc(i.id);
+  const row = (t, v, go) => `<div class="srow pick" onclick="${go}"><span>${t}</span><b class="sub">${v} ›</b></div>`, hint = k === 's' || i.jj ? '' : itemHint(i);
+  $('#sTitle').innerHTML = `${esc(ncTidy(itemName(i)))} <span class="sub">${esc(ncTidy(itemSub(i) || ''))}</span>`;
+  $('#sText').textContent = [k === 'm' ? locName(i) : '', i.at ? T('updated') + ' ' + i.at : ''].filter(Boolean).join(' · ');
+  $('#sList').innerHTML = `<div class="bnum">${can ? `<input id="bq" inputmode="decimal" enterkeyhint="done" value="${esc(keep !== undefined ? keep : cnt)}" placeholder="${esc(nz(ph) && ph !== '' ? ph : '–')}">` : `<strong>${nz(ph) && ph !== '' ? esc(ph) : '–'}</strong>`}<div class="u">${esc(u[0])}${u[1] && u[1] !== u[0] ? `<small>${esc(u[1])}</small>` : ''}</div></div>`
+    + (hint ? `<div class="cmeta">${esc(hint)}</div>` : '')
+    + (boss && (i.jj || i.lv || k === 's') ? row(L1('最低量', 'Low level'), (nz(m) && m !== '' ? esc(m) + ' ' + esc(u[0]) : '–') + (!i.jj && isEst(i) ? L1('（估计）', ' (ESTIMATE)') : ''), i.jj ? `openJJLvId('${id}')` : `openLevels('${id}')`) : nz(m) && m !== '' ? `<div class="srow"><span>${L1('最低量', 'Low level')}</span><b class="sub">${esc(m)} ${esc(u[0])}</b></div>` : '')
+    + (i.photo ? row(T('photo'), '📷', `closeSum();${k === 'm' ? 'showPhotoME' : 'showPhoto'}(${i.row})`) : '')
+    + (boss && k !== 'm' ? row(`<span style="color:var(--red)">${L1('从这个名单拿掉', 'Remove from this list')}</span>`, '', `closeSum();swipeDel('${id}')`) : '');
+  $('#sBtns').innerHTML = (can ? `<button class="btn save" onclick="bsSave('${k}','${k === 's' ? id : i.row}')">${T('save')}</button>` : '') + `<button class="btn clear" onclick="closeSum()">${T('close')}</button>`;
+  $('#sum').classList.add('show'); }
+function bsSave(k, key){
+  const v = $('#bq').value.trim(); if (v === '') return closeSum(); if (!/^[\d.+\s]+$/.test(v) || v.split('+').some(x => x.trim() === '' || isNaN(Number(x)))) return toast(T('numbers'));
+  const q = String(ncNum(v)); closeSum();
+  if (k === 's') { SEDITS[key] = q; return saveStock(); }
+  if (k === 'm') { MEDITS = { [key]:q }; return saveME(); }
+  EDITS = { [key]:q }; save(); }
+
+// ---- stock
+function bsStock(){
+  OPEN_ORD = openOrd(); const boss = isBoss(), own = bsBoss(), items = SK.items.filter(i => pageOf(i) === SGRP).sort((a, b) => (grpOf(a) === 'Bought') - (grpOf(b) === 'Bought')), nAll = SK.items.filter(i => stockNeed(i) > 0).length, by = {};
+  items.forEach(i => (by[grpOf(i)] = by[grpOf(i)] || []).push(i));
+  const seg = `<div class="seg">${SGROUPS.map(g => { const n = SK.items.filter(i => pageOf(i) === g && stockNeed(i) > 0).length; return `<button class="${g === SGRP ? 'on' : ''}" onclick="setSGrp('${g}')">${T(g === 'Jinjang' ? 'gJJ' : 'g' + g)}${n ? ` <span class="badge">${n}</span>` : ''}</button>`; }).join('')}</div>`;
+  const line = i => { const nd = stockNeed(i), k = tickOf(i.id, i.at, nd > 0), ord = nd > 0 && !openQ(OPEN_ORD[i.id]);
+    return bsLine({ name:itemName(i), sub:itemSub(i), unit:i.unit, q:i.qty, old:i.qty === '', note:i.at ? esc(String(i.at).split(' ')[0]) : T('neverChecked'), tag:ord && k === 'low' ? `<span class="tg lo">${esc(T('needN', nd, uName(i.unit)))}${skipNoodle(i) ? ' · ' + T('noodleFri') : ''}</span>` : bsTag(k, i.id), mid:own ? `<button class="m1" aria-label="−1" onclick="event.stopPropagation();useOne('${esc(i.id)}')">−1</button>` : '', go:`bsItem('s','${esc(i.id)}')` }); };
+  $('#app').innerHTML = bsHead(L1('库存（未开封）', 'Stock (unopened)')) + tabsHtml() + seg + (Object.keys(by).map(g => `${Object.keys(by).length > 1 ? `<div class="group">${T('g' + g)}</div>` : '<div style="height:10px"></div>'}<div class="list">${by[g].map(line).join('')}</div>`).join('') || `<div class="empty">${T('noStock')}</div>`)
+    + (boss ? `<button class="lnk" onclick="openAddStock()">${T('addStock')}</button>` : '') + `<div class="spacer"></div>${Object.keys(SEDITS).length ? `<footer><button class="btn save" style="flex:1" onclick="saveStock()">${L1('没送出，再按一次', 'Not sent, tap to send again')} (${Object.keys(SEDITS).length})</button></footer>` : nAll ? `<footer><button class="btn save" style="flex:1" onclick="askStockOrder()">${L1('向增江订货', 'Order from Jinjang')} (${nAll})</button></footer>` : ''}`; }
+
+// ---- deliveries: one line per delivery
+function bsDO(o, hot){ const n = o.lines.filter(shownLine(o)).length, t = o.status === 'Received' ? o.receivedAt : o.status === 'Sent' ? o.sentAt : o.createdAt, st = { Received:['bl', '已到', 'Arrived'], Sent:['or', '在路上', 'On the way'], Requested:['or', '已订', 'Ordered'], Cancelled:['gr', '取消', 'Cancelled'], Done:['gr', '完成', 'Done'] }[o.status] || ['gr', o.status, o.status];
+  return `<div class="bl ${hot ? 'ht' : ''}" onclick="openDO('${esc(o.id)}')"><div class="x"><b>${T(o.self ? 'dSelf' : String(o.id).indexOf('RQ-') === 0 ? 'rq' + o.dir : 'd' + o.dir)}</b><small><span>${esc(t)}</span><span>${esc(o.id)}</span>${o.note ? `<span>${esc(o.note)}</span>` : ''}<span class="tg ${st[0]}">${L1(st[1], st[2])}</span></small></div><div class="q">${n}</div><div class="u">${L1('样', n === 1 ? 'ITEM' : 'ITEMS')}</div></div>`; }
+
+// ---- usage: one number per item, tap for the days
+function bsUsage(items){ const f = v => v === '' || v === undefined ? '–' : +(+v).toFixed(2);
+  return items.map(i => { const u = ncU(i.unit), mx = Math.max(.01, ...i.days.map(d => Math.max(0, d[1])));
+    return `<details class="us"><summary class="bl"><div class="x"><b>${esc(ncTidy(itemName(i)))}</b><small>${itemSub(i) ? `<span>${esc(ncTidy(itemSub(i)))}</span>` : ''}${i.sat !== '' ? `<span>${L1('周六', 'Sat')} ${f(i.sat)}</span>` : ''}</small></div><div class="q">${f(i.wd)}</div><div class="u">${esc(u[0])}<small>${L1('一天', 'A DAY')}</small></div></summary><div class="dys">${i.days.map(([d, v]) => `<div><i style="height:${Math.round(Math.max(0, v) / mx * 44) + 2}px"></i><b>${f(v)}</b><small>${d.slice(8, 10)}/${d.slice(5, 7)}</small></div>`).join('')}</div></details>`; }).join(''); }
 
 PIN = store.get('xym_pin'); asBar();
 if (new URLSearchParams(location.search).get('go') === 'deliv') { MODE_SET = 'deliv'; try { history.replaceState(null, '', location.pathname); } catch(e){} }   // opened from a delivery notification
