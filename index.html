@@ -216,7 +216,8 @@ header button.hmenu.on{border-color:var(--brand);color:var(--brand)}
 .nc .cd{border:1px solid #e0dcd3;border-radius:16px;background:#fff;padding:12px 14px}.nc .cd .rr{display:flex;justify-content:space-between;gap:10px}
 .nc .cd b{font-size:19px}.nc .cd small{display:block;font-size:14px;color:#57544d}.nc .cd .n{text-align:right;white-space:nowrap}.nc .cd .n b{font-size:24px}
 .nc .cd .two{gap:8px;margin-top:10px}.nc .cd .two button{min-height:50px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;font-size:17px;font-weight:700}.nc .cd .two .y{background:#1f5f3c;border-color:#1f5f3c;color:#fff}
-.nc .lf{width:100%;border:1px solid #e0dcd3;border-left:6px solid #a83f29;border-radius:14px;background:#fff;text-align:left;padding:8px 14px;min-height:56px}.nc .lf b{display:block;font-size:18px}.nc .lf small{font-size:14px;color:#57544d}
+.nc .lf{display:flex;align-items:center;gap:8px;border:1px solid #e0dcd3;border-left:6px solid #a83f29;border-radius:14px;background:#fff;padding:6px 8px 6px 0}.nc .lf .a{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;padding:4px 0 4px 12px;min-height:48px}.nc .lf b{display:block;font-size:18px}.nc .lf small{font-size:14px;color:#57544d}
+.nc .lf .o{flex:none;min-width:92px;min-height:48px;border:1px solid #cfc9bd;border-radius:12px;background:#f6f1df;color:#1d1d1b;font-size:17px;font-weight:700}.nc .lf.z{border-left-color:#1f5f3c;background:#eef6f0}.nc .lf.z .o{background:#1f5f3c;border-color:#1f5f3c;color:#fff}
 .nc h2{font-size:18px;margin:4px 0 0}
 .nc .tl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nc .tl button{min-height:84px;border:1px solid #cfc9bd;border-radius:14px;background:#fff;font-size:21px;font-weight:700;padding:6px}.nc .tl button small{display:block;font-size:14px;font-weight:400}.nc .tl.t3{grid-template-columns:1fr 1fr 1fr}.nc .tl.t3 button{min-height:62px;font-size:19px}
 .nc .tl .on,.nc .opt.on{background:#1d1d1b!important;color:#fff!important;border-color:#1d1d1b!important}
@@ -2378,7 +2379,7 @@ const ncNm = i => esc(ncTidy(itemName(i))) + (itemSub(i) ? ` <span style="font-w
 function ncTop(){ const a = $('#asbar'); return a && !a.hidden ? a.offsetHeight : 0; }
 function ncBox(h){ $('#app').innerHTML = `<div class="nc" style="top:${ncTop()}px">${h}</div>`; }
 const ncHead = (zh, en, right, back) => `<div class="nh"><button class="nb" onclick="${back || 'ncBack()'}" aria-label="Back">‹</button><div class="t"><h1>${L2(zh, en)}</h1></div>${right || ''}</div>`;
-function ncGo(scr, o){ Object.assign(NC, o || {}, { scr }); ncDraw(); }
+function ncGo(scr, o){ if (scr !== 'review') NC.z = {}; Object.assign(NC, o || {}, { scr }); ncDraw(); }
 function ncHome(){ NC.scr = 'count'; NC.skip = {}; NC.sel = ''; const m = ncMeOn() ? 'month' : 'daily'; if (MODE === m && $('.nc')) ncDraw(); else setMode(m); }
 // called by render() and renderME(), also after a quiet refresh in the background
 function ncRender(){
@@ -2433,13 +2434,17 @@ function ncNext(){
   ncGo('count', { sel:n.key, fresh:true }); }
 
 function ncReviewS(){
-  const m = NC.mode, c = ncCheck(m), rooms = m === 'me' && new Set(c.L.map(x => x.loc)).size > 1, w = x => rooms ? `<small>${esc(L1(...ncRoom(x.loc)))}</small>` : '';
+  const m = NC.mode, c = ncCheck(m), rooms = m === 'me' && new Set(c.L.map(x => x.loc)).size > 1, w = x => rooms ? `<small>${esc(L1(...ncRoom(x.loc)))}</small>` : '', Z = NC.z || {}, low = c.L.filter(x => !c.v[x.key] || (Z[x.key] && c.v[x.key].n === 0));
   ncBox(ncHead('检查一次', 'Check once, then save', `<b style="font-size:18px">${c.n} / ${c.L.length}</b>`) + `<div class="nbody" id="ncBody" data-s="review">
     ${c.odd.length ? `<h2>${L1('跟上次差很多，对吗？', 'Far from last time, is it right?')}</h2>` : ''}${c.odd.map((o, k) => `<div class="cd"><div class="rr"><div><b>${ncNm(o.x.i)}</b>${w(o.x)}${itemHint(o.x.i) && !o.x.i.jj ? `<small>${esc(itemHint(o.x.i))}</small>` : ''}</div><div class="n"><b>${o.q} ${esc(ncU(o.x.i.uom)[0])}</b><small>${L1('上次', 'Last')} ${esc(o.last)}</small></div></div>
       <div class="two"><button onclick="ncOpen('${esc(o.x.key)}')">${L1('再点一次', 'Count again')}</button><button class="y" onclick="ncOk(${k})">${L1('对', 'It is right')}</button></div></div>`).join('')}
-    ${c.left.length ? `<h2>${L1('还没点', 'Not counted')} · ${c.left.length}</h2>` : ''}${c.left.map(x => `<button class="lf" onclick="ncOpen('${esc(x.key)}')"><b>${ncNm(x.i)}</b>${w(x)}</button>`).join('')}
-    ${!c.left.length && !c.odd.length ? `<div style="text-align:center;font-size:20px;font-weight:700;color:#1f5f3c;padding:30px 0">${L1('全部点好了', 'All counted')}</div>` : ''}</div>
+    ${low.length ? `<h2>${L1('还没点', 'Not counted')} · ${c.left.length}</h2>` : ''}${low.map(x => { const z = !!c.v[x.key]; return `<div class="lf ${z ? 'z' : ''}" data-k="${esc(x.key)}"><button class="a" onclick="ncOpen('${esc(x.key)}')"><b>${ncNm(x.i)}</b>${w(x)}</button><button class="o" onclick="ncZero('${esc(x.key)}')">${z ? '0 ✓' : L1('没有 0', 'None 0')}</button></div>`; }).join('')}
+    ${!low.length && !c.odd.length ? `<div style="text-align:center;font-size:20px;font-weight:700;color:#1f5f3c;padding:30px 0">${L1('全部点好了', 'All counted')}</div>` : ''}</div>
     <div class="nfoot"><button class="pri ${c.odd.length || !c.ready ? 'off' : ''}" onclick="ncSave()">${c.odd.length ? L1('先看上面', 'Check the ones above first') : !c.ready ? L1('没有新的数字', 'Nothing new to save') : c.left.length ? L1(`保存，${c.left.length} 样没点`, `Save, ${c.left.length} not counted`) : L1('保存 Save', 'Save 保存')}</button></div>`); }
+// "None 0" on the check: one tap = 0, tap again = not counted. The row stays where it is, so a second tap never lands on another item
+function ncZero(key){ const d = ncD(NC.mode), e = () => [...document.querySelectorAll('#ncBody .lf')].find(x => x.dataset.k === key), a = e() ? e().getBoundingClientRect().top : 0;
+  NC.z = NC.z || {}; if (NC.z[key]) { delete NC.z[key]; delete d.v[key]; } else { NC.z[key] = 1; d.v[key] = '0'; } ncKeep(NC.mode); ncDraw();
+  if (e()) $('#ncBody').scrollTop += e().getBoundingClientRect().top - a; }
 function ncOk(k){ const c = ncCheck(NC.mode), o = c.odd[k]; if (!o) return; c.d.ok[o.x.key] = o.q; ncKeep(NC.mode); ncDraw(); }
 
 // ---- save: the same way as before (kept on the phone and sent again until the server has it)
