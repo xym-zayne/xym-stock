@@ -186,6 +186,54 @@ header button.hmenu{flex:none;width:40px;height:40px;margin:-6px 0 -6px -6px;bor
 header button.hmenu.hx{margin:-6px -6px -6px 0}
 header button.hmenu.on{border-color:var(--brand);color:var(--brand)}
 .bigq{flex:none;text-align:right;font-size:28px;font-weight:700;line-height:1.05}.bigq small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+/* v140: new count screens */
+.nc{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;background:#f5f4f0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;color:#1d1d1b}
+.nc button{font-family:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;color:#1d1d1b}
+.nc .nh{flex:none;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #e0dcd3}
+.nc .nh .t{flex:1;min-width:0}.nc .nh h1{margin:0;font-size:21px;line-height:1.2;font-weight:700}.nc .nh small{display:block;font-size:14px;color:#57544d}
+.nc .nb{flex:none;width:48px;height:48px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;font-size:24px;line-height:1;padding:0}
+.nc .np{flex:none;min-height:48px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;font-size:16px;font-weight:700;padding:3px 12px}.nc .np small{display:block;font-size:13px;font-weight:400}
+.nc .nbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.nc .nbody>*{flex:none}
+.nc .nfoot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e0dcd3}
+.nc .pri{width:100%;min-height:58px;border:0;border-radius:14px;background:#1f5f3c;color:#fff;font-size:20px;font-weight:700;padding:6px 12px}
+.nc .pri.dk{background:#1d1d1b}.nc .pri.rd{background:#a83f29}.nc .pri.off{background:#6f6b62}
+.nc .sec{width:100%;min-height:52px;border:2px solid #1d1d1b;border-radius:14px;background:#fff;font-size:18px;font-weight:700;padding:6px 12px}
+.nc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nc .nlist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;position:relative}
+.nc .ln{display:flex;align-items:center;gap:10px;min-height:62px;border-bottom:1px solid #e0dcd3;border-left:6px solid #fff;padding:6px 10px;cursor:pointer}
+.nc .ln.has{background:#eef7f0;border-left-color:#1f5f3c}.nc .ln.sel{background:#fff3d6;border-left-color:#1d1d1b}
+.nc .ln .x{flex:1;min-width:0}.nc .ln .x b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.nc .ln .x small{display:block;font-size:13.5px;color:#57544d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nc .ln.sel .x b,.nc .ln.sel .x small{white-space:normal}
+.nc .ln .h{font-size:16px;font-weight:700;color:#1d1d1b;margin-top:2px}.nc .ln .ph{display:inline-block;margin-top:4px;border:1px solid #cfc9bd;background:#fff;border-radius:9px;font-size:14px;padding:7px 12px}
+.nc .ln .q{flex:none;width:98px;height:48px;border:1px solid #a9a397;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;overflow:hidden;white-space:nowrap}
+.nc .ln.sel .q{border:3px solid #1d1d1b}.nc .ln .q.l{font-size:17px}.nc .ln .q.xl{font-size:13px}.nc .ln .q.tot{color:#57544d;font-size:17px}
+.nc .ln .u{flex:none;width:72px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:#ece8de;font-size:21px;font-weight:700;line-height:1.1;text-align:center}.nc .ln .u:not(:has(small)){font-size:16px}.nc .ln .u.lg:not(:has(small)){font-size:13px}.nc .ln.sel .u{background:#1d1d1b;color:#fff}.nc .nwt small{display:block;font-size:17px;font-weight:400}#toast.up{bottom:auto;top:150px;max-width:86vw}#toast{pointer-events:none}.nc .ln .u small{display:block;font-size:12px;font-weight:700;color:inherit}
+.nc .nkeys{flex:none;background:#e9e5dc;border-top:1px solid #cfc9bd;padding:8px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.nc .nkeys button{height:54px;border:1px solid #c4beb1;border-radius:12px;background:#fff;font-size:25px;font-weight:600;padding:0}.nc .nkeys button:active{background:#d8d2c4}
+.nc .nkeys .f{background:#f6f0df}.nc .nkeys .f.s{font-size:17px}.nc .nkeys .go{grid-column:span 2;background:#1f5f3c;color:#fff;font-size:20px;border-color:#1f5f3c}
+@media (max-height:700px){.nc .nkeys button{height:46px}.nc .ln{min-height:56px}}
+.nc .cd{border:1px solid #e0dcd3;border-radius:16px;background:#fff;padding:12px 14px}.nc .cd .rr{display:flex;justify-content:space-between;gap:10px}
+.nc .cd b{font-size:19px}.nc .cd small{display:block;font-size:14px;color:#57544d}.nc .cd .n{text-align:right;white-space:nowrap}.nc .cd .n b{font-size:24px}
+.nc .cd .two{gap:8px;margin-top:10px}.nc .cd .two button{min-height:50px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;font-size:17px;font-weight:700}.nc .cd .two .y{background:#1f5f3c;border-color:#1f5f3c;color:#fff}
+.nc .lf{display:flex;align-items:center;gap:8px;border:1px solid #e0dcd3;border-left:6px solid #a83f29;border-radius:14px;background:#fff;padding:6px 8px 6px 0}.nc .lf .a{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;padding:4px 0 4px 12px;min-height:48px}.nc .lf b{display:block;font-size:18px}.nc .lf small{font-size:14px;color:#57544d}
+.nc .lf .o{flex:none;min-width:92px;min-height:48px;border:1px solid #cfc9bd;border-radius:12px;background:#f6f1df;color:#1d1d1b;font-size:17px;font-weight:700}.nc .lf.z{border-left-color:#1f5f3c;background:#eef6f0}.nc .lf.z .o{background:#1f5f3c;border-color:#1f5f3c;color:#fff}
+.nc h2{font-size:18px;margin:4px 0 0}
+.nc .tl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nc .tl button{min-height:84px;border:1px solid #cfc9bd;border-radius:14px;background:#fff;font-size:21px;font-weight:700;padding:6px}.nc .tl button small{display:block;font-size:14px;font-weight:400}.nc .tl.t3{grid-template-columns:1fr 1fr 1fr}.nc .tl.t3 button{min-height:62px;font-size:19px}
+.nc .tl .on,.nc .opt.on{background:#1d1d1b!important;color:#fff!important;border-color:#1d1d1b!important}
+.nc .opt{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;text-align:left;font-size:17px;font-weight:600;padding:6px 14px}
+.nc .am{display:flex;gap:10px;align-items:stretch}.nc .am button{width:76px;border:1px solid #cfc9bd;border-radius:14px;background:#fff;font-size:34px;font-weight:700}.nc .am label{flex:1;min-width:0;border:1px solid #cfc9bd;border-radius:14px;background:#fff;text-align:center;padding:8px}
+.nc .am input{width:100%;border:0;outline:0;background:none;text-align:center;font-size:44px;font-weight:700;font-family:inherit;color:#1d1d1b}
+.nc .cam{display:block;border:2px dashed #7a776f;border-radius:14px;background:#fff;text-align:center;font-size:19px;font-weight:700;padding:26px 10px}.nc .cam.on{border:2px solid #1f5f3c;padding:12px}.nc .cam img{display:block;max-width:100%;max-height:220px;margin:0 auto 8px;border-radius:10px}
+.nc .okk{text-align:center;padding:48px 10px 20px}.nc .okk .c{width:96px;height:96px;border-radius:50%;background:#1f5f3c;color:#fff;font-size:54px;line-height:96px;margin:0 auto 18px}.nc .okk h1{margin:0 0 6px;font-size:27px}.nc .okk p{margin:6px 0;font-size:17px}
+.nc .tabs{flex:none;padding:8px 10px;margin:0;background:#fff;border-bottom:1px solid #e0dcd3}.tab.wl{flex:none;border:0;background:none;color:#a83f29;text-decoration:underline;padding:0 6px;font-size:15px}
+.nc .nh .pg{font-size:16px;color:#57544d}.nc .nh .pg b{color:#1d1d1b;font-size:19px}.nc .nb.sm{font-size:15px;font-weight:700}.nc .np.go{background:#1f5f3c;border-color:#1f5f3c;color:#fff}
+.nc .gh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;background:#1d1d1b;color:#fff;font-size:17px;font-weight:700;padding:7px 14px}.nc .gh small{font-weight:400;font-size:14px}
+
+.nc .nh .np.go small{color:#fff}.nc .ch{gap:8px;padding:10px 12px}.nc .ch .nb{width:44px}.nc .ch h1{font-size:19px;white-space:nowrap}.nc .ch .np{min-width:60px;padding:3px 10px}
+
+.nc .nlist,.nc .nbody{scrollbar-width:thin;scrollbar-color:#d8d3c7 transparent}@supports not (scrollbar-width:thin){.nc .nlist::-webkit-scrollbar,.nc .nbody::-webkit-scrollbar{width:4px}.nc .nlist::-webkit-scrollbar-thumb,.nc .nbody::-webkit-scrollbar-thumb{background:#d8d3c7;border-radius:2px}}
+.nc .nkeys{position:relative;z-index:1;box-shadow:0 -5px 10px rgba(29,29,27,.1)}
 </style>
 </head>
 <body>
@@ -287,7 +335,7 @@ function whoKey(u){ u = u || {}; return u.role === 'Owner' ? 'Owner' : u.role ==
 function T(k, ...a){ const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; }
 function areaName(a){ return LANG==='zh' ? (AREA_ZH[a] || a) : a; }
 function itemName(i){ return LANG==='zh' && i.zh ? i.zh : i.name; }
-const uBoth = u => { const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
+const uBoth = u => { if (ncUser()) return ncU(u)[0]; const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
 const zhUnits = s => String(s || '').replace(/[A-Za-z]+/g, w => (typeof UNIT_ZH !== 'undefined' && UNIT_ZH[w.toLowerCase()]) || w);
 const isViewer = () => { const u = curUser(); return u.role === 'Viewer'; };
 // View-only account: plain list – name on the left, number + unit on the right in big letters (no description)
@@ -391,6 +439,7 @@ const JJ_COUNT_ON = true;    // Jinjang daily count – switch on when the list 
 let GROUP_SET = false, DSCOPE = 'bsd';   // Owner / View-only: 'bsd' = Daily tab, 'jj' = Jinjang tab
 const inScope = i => (DATA.user.role === 'Jinjang' || (DSCOPE === 'jj') === !!i.jj) && (JJ_COUNT_ON || !i.jj);
 function render(){
+  if (ncUser()) return ncRender();   // v140: staff screens
   const u = DATA.user, owner = u.role === 'Owner' || u.role === 'Viewer';
   if (u.role === 'Viewer' && !GROUP_SET && GROUP === 'All' && DATA.items.some(i => i.group === 'Kitchen')) GROUP = 'Kitchen';   // View-only: Kitchen first, tap Bar etc. to change
   const groups = [...new Set(DATA.items.filter(inScope).map(i => i.group))];
@@ -533,10 +582,10 @@ async function flush(tries){
   const pend = JSON.parse(store.get('xym_pending')||'[]');
   if (!pend.length){ FLUSHING=false; return; }
   const last = {}; pend.forEach(c => last[c.row] = c);
-  try { await call('saveDaily', PIN, Object.values(last)); const more = acknowledgeCounts('xym_pending', pend); FLUSHING=false; if (more) return flush(); setSync(''); }
+  try { await call('saveDaily', PIN, Object.values(last)); const more = acknowledgeCounts('xym_pending', pend); FLUSHING=false; if (more) return flush(); setSync(''); ncSync('day'); }
   catch(e){
     FLUSHING=false;
-    if (String(e.message||e).includes('reload')) { store.del('xym_pending'); toast(T('listChanged')); load(); return; }
+    if (String(e.message||e).includes('reload')) { store.del('xym_pending'); ncSync('day', true); toast(T('listChanged')); load(); return; }
     setSync(T('notSent'));
     setTimeout(() => flush(tries+1), Math.min(30000, 3000*(tries+1)));
   }
@@ -608,7 +657,7 @@ function tabsHtml(){
   if (u.area === 'Kitchen' && u.role !== 'Jinjang') {
     const meOn = (DATA && DATA.me && DATA.me.active) || (MD && MD.me && MD.me.active);
     const cm = meOn ? 'month' : 'daily';
-    return `<div class="tabs"><button class="tab ${MODE===cm?'on':''}" onclick="setMode('${cm}')">${T(cm)}</button>${b('deliv',T('deliv') + delivBadge())}${b('stock',T('stockTab'))}</div>`;
+    return `<div class="tabs"><button class="tab ${MODE===cm?'on':''}" onclick="setMode('${cm}')">${T(cm)}</button>${b('deliv',T('deliv') + delivBadge())}${b('stock',T('stockTab'))}${ncUser() ? `<button class="tab wl" onclick="ncWaste()">🗑 ${L1('报废', 'Waste')}</button>` : ''}</div>`;
   }
   return '';
 }
@@ -690,6 +739,7 @@ async function loadME(){
 }
 
 function renderME(){
+  if (ncUser()) return ncRender();   // v140: staff screens
   const u = MD.user, owner = u.role === 'Owner', me = MD.me;
   const locs = [...new Set(MD.items.map(i => i.loc))].sort((a,b) => LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b));
   if (MLOC !== 'All' && !locs.includes(MLOC)) MLOC = 'All';
@@ -774,10 +824,10 @@ async function flushME(tries){
   const pend = JSON.parse(store.get('xym_me_pending')||'[]');
   if (!pend.length){ MFLUSH=false; return; }
   const last = {}; pend.forEach(c => last[c.row] = c);
-  try { await call('saveMonthEnd', PIN, Object.values(last)); const more = acknowledgeCounts('xym_me_pending', pend); MFLUSH=false; if (more) return flushME(); if (MD && $('#prog')) footME(); }
+  try { await call('saveMonthEnd', PIN, Object.values(last)); const more = acknowledgeCounts('xym_me_pending', pend); MFLUSH=false; if (more) return flushME(); if (MD && $('#prog')) footME(); ncSync('me'); }
   catch(e){
     MFLUSH=false; const m = String(e.message||e);
-    if (m.includes('reload') || m.includes('closed')) { store.del('xym_me_pending'); toast(m.includes('closed')?T('meOff'):T('listChanged')); load(); return; }
+    if (m.includes('reload') || m.includes('closed')) { store.del('xym_me_pending'); ncSync('me', true); toast(m.includes('closed')?T('meOff'):T('listChanged')); load(); return; }
     if ($('#prog')) $('#prog').textContent = T('notSent');
     setTimeout(() => flushME(tries+1), Math.min(30000, 3000*(tries+1)));
   }
@@ -1880,7 +1930,7 @@ Object.assign(TXT.zh, { switchAcc:'切换', switchT:'切换账号', viewAs:a=>`�
 Object.assign(TXT.en, { farT:'⚠ Is this right?', farX:'Very different from last month. Check the number and the unit (carton or pack?).', farYes:'Yes, save', farOwn:n=>`Far from last month · ${n}` });
 Object.assign(TXT.zh, { farT:'⚠ 数量对吗？', farX:'和上个月差很多。请检查数量和单位（箱还是包？）。', farYes:'对，保存', farOwn:n=>`和上个月差很多 · ${n}` });
 let ACCTS = null;
-const APP_V = 'v139';
+const APP_V = 'v140';
 Object.assign(TXT.en, { ordOn:d=>`ordered ${d}` }); Object.assign(TXT.zh, { ordOn:d=>`${d} 已订` });
 Object.assign(TXT.en, { dlCarry:d=>`not counted – last count ${d}`, dlTimes:n=>`saved ${n}×, last one shown` });
 Object.assign(TXT.zh, { dlCarry:d=>`没点 – 上次点 ${d}`, dlTimes:n=>`存了 ${n} 次，显示最后一次` });   // shown beside Log out – tells which version a phone is running
@@ -2023,7 +2073,7 @@ const isNdl = id => { const i = DV && DV.items ? DV.items.find(y => y.id === id)
 const skipNoodle = i => noNoodleDay() && (i.grp === 'Noodle' || i.sg === 'Noodle');
 const pageOf = i => grpOf(i) === 'Noodle' ? 'Noodle' : 'Jinjang';
 let ADDG = 'Jinjang';   // + Add item on the Jinjang page: into Jinjang-made or Bought-in
-const uName = u => LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
+const uName = u => ncUser() ? ncU(u)[0] : LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
 const isBoss = () => curUser().role === 'Owner' && !store.get('xym_owner');
 const stockNeed = i => i.qty === '' ? 0 : needQty(i.qty, i, true);
 async function loadStock(){
@@ -2113,6 +2163,7 @@ function closeUsage(){ if (isPage(MODE)) setMode(UPREV); }
 function appBack(){
   for (const id of ['noteView', 'sum', 'confirm', 'photo']) { const el = $('#' + id); if (el && el.classList.contains('show')) { el.classList.remove('show', 'picker'); return true; } }
   if (isPage(MODE)) { closeUsage(); return true; }
+  if ((MODE === 'daily' || MODE === 'month') && $('.nc') && ncUser()) return ncBack();
   if (MODE === 'deliv' && DVIEW) { DVIEW = null; renderDeliv(); window.scrollTo(0, 0); return true; }
   return false;   // on a tab: no tab history – Back twice closes the app
 }
@@ -2279,6 +2330,209 @@ function saveStock(){
   })();
   return SCOUNT;
 }
+
+// ================= v140: new staff count screens (Zayne 2 Jan 2027) =================
+// Bar / Kitchen / Front desk / Jinjang only. The Owner and View-only keep the old lists (levels, ticks, summary).
+// The app opens straight into the count: one list, same sequence as before (daily A–Z, month-end room by room, A–Z). Nothing to choose first.
+// Own number pad, Next = next empty box, any item can be tapped, "+" adds up, one check at the end. An empty box is never 0.
+// Numbers stay on this phone until "Save" (also when the app is closed).
+const NC_ON = true;
+const NC_ROOM = { BAR1:['水吧','Bar'], OTH1:['其他地方','Other'], KTC1:['厨房','Kitchen'], STR2:['仓库2','Store 2'], OUT1:['外面','Outdoor'], FD1:['柜台','Front desk'], STR1:['仓库1','Store 1'], TLT1:['厕所','Toilet'] };
+let NC = { scr:'count', mode:'day', sel:'', fresh:true, skip:{}, pin:null, done:null }, NW = null, NC_MEM = {};
+const ncJJ = () => curUser().role === 'Jinjang';
+const ncArea = () => ncJJ() ? 'Jinjang' : curUser().area;
+const ncUser = () => { const u = curUser(); return NC_ON && !!u.role && u.role !== 'Owner' && u.role !== 'Viewer' && ['Bar', 'Kitchen', 'Front desk', 'Jinjang'].includes(ncArea()); };
+const L1 = (zh, en) => LANG === 'zh' ? zh : en;
+const L2 = (zh, en) => LANG === 'zh' ? `${zh}<small>${en}</small>` : `${en}<small>${zh}</small>`;
+const ncTidy = s => String(s || '').replace(/\s*_\s*/g, ' ');
+const ncMeOn = () => !ncJJ() && !!((MODE === 'month' && MD && MD.me) ? MD.me.active : DATA ? DATA.me && DATA.me.active : MD && MD.me && MD.me.active);
+const ncRoom = l => NC_ROOM[l] || [l, l];
+
+// ---- one line = one item (month-end: one item in one room), in the sequence of the old list
+function ncLines(mode){
+  const d = mode === 'me' ? MD : DATA; if (!d || !d.items) return [];
+  const az = (a, b) => itemName(a.i).localeCompare(itemName(b.i), LANG === 'zh' ? 'zh-Hans-CN-u-co-pinyin' : 'en', { sensitivity:'base' });
+  if (mode === 'me') return d.items.map(i => ({ key:i.loc + '|' + i.id, i, loc:i.loc })).sort((a, b) => LOC_ORDER.indexOf(a.loc) - LOC_ORDER.indexOf(b.loc) || az(a, b));
+  return d.items.filter(i => ncJJ() === !!i.jj).map(i => ({ key:i.id, i, loc:'' })).sort(az); }
+// ---- numbers typed on this phone, not saved yet (kept when the app is closed; daily: until 06:00, month-end: that count only)
+function ncD(mode){
+  const k = 'xym_nc_' + mode + '_' + PIN, t = mode === 'me' ? 'me' + ((MD && MD.me && MD.me.session) || '') : 'd' + opDay(Date.now());
+  let d = NC_MEM[k]; if (!d) { try { d = JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){} }
+  if (!d || d.t !== t) d = { t, v:{}, ok:{}, last:{} };
+  NC_MEM[k] = d; return d; }
+function ncKeep(mode){ store.set('xym_nc_' + mode + '_' + PIN, JSON.stringify(ncD(mode))); }
+const ncR = n => Math.round(n * 1000) / 1000;
+function ncNum(t){ if (t === undefined || t === null || t === '') return null; return ncR(String(t).split('+').reduce((a, x) => a + (Number(x) || 0), 0)); }
+// ---- far from last time. Month-end: limits from the server (RM and 3 times). Daily: 5 times up or down and 5 or more (about one question every second night on Nov-Dec counts)
+const ncFarDay = (q, last) => { if (q === 0 || last === '' || last === undefined || last === null) return false; const hi = Math.max(q, Number(last)), lo = Math.min(q, Number(last)); return hi - lo >= 5 && hi >= 5 * lo; };
+function ncCheck(mode){
+  const d = ncD(mode), L = ncLines(mode), v = {}, odd = []; let ready = 0;
+  L.forEach(x => { const n = ncNum(d.v[x.key]), i = x.i; if (n === null) { if (i.counted) v[x.key] = { n:Number(i.qty) }; return; }
+    v[x.key] = { n, draft:true }; ready++;
+    if (d.ok[x.key] !== n && (mode === 'me' ? meFar(i, n) : ncFarDay(n, i.qty))) odd.push({ x, q:n, last:mode === 'me' ? i.prev : i.qty }); });
+  return { L, v, d, odd, ready, left:L.filter(x => !v[x.key]), n:L.filter(x => v[x.key]).length }; }
+
+// ---- names
+function ncToast(t){ const e = $('#toast'); e.classList.add('up'); toast(t); setTimeout(() => e.classList.remove('up'), 2000); }   // near the top, so it does not cover the number pad
+// Staff screens: 9 units only, one Chinese word and one easy English word each (Zayne 3 Jan 2027). Only the word changes, never what one count means; the sheet, orders and prices keep their own unit.
+const NC_U9 = {}; [['公斤','KG','kg'], ['包','PACK','pack bag pkt sachet'], ['箱','BOX','ctn carton box'], ['瓶','BOTTLE','btl bottle jar bottle_(750_ml)'], ['罐','TIN','tin can'], ['桶','TONG','tong cylinder'], ['捆','BUNDLE','bundle set'], ['个','PCS','pcs roll pot'], ['托','TRAY','tray']].forEach(([z, e, l]) => l.split(' ').forEach(u => { NC_U9[u.replace(/_/g, ' ')] = [z, e]; }));
+const ncU = u => { const o = NC_U9[String(u || '').trim().toLowerCase()]; return !o ? [String(u || '').toUpperCase(), ''] : LANG === 'zh' ? o : [o[1], '']; };
+// No description text on the count screens (Zayne 3 Jan 2027, text stays in the sheet). One short line on the chosen item, only where the item could be counted in the wrong size. Key = item + unit in the sheet: if the unit changes, the line goes away.
+const NC_LINE = { RM004KG:['1 箱 = 10 公斤','1 BOX = 10 KG'], RM021KG:['1 包 ≈ 5.5 公斤','1 PACK ≈ 5.5 KG'], RM078KG:['1 包 = 20 公斤','1 PACK = 20 KG'], RM080KG:['1 瓶 = 4 公斤','1 BOTTLE = 4 KG'], RM084KG:['1 箱 = 6 公斤','1 BOX = 6 KG'], RM098KG:['1 包 = 50 公斤','1 PACK = 50 KG'],
+  RM035PCS:['1 包 = 30 个','1 PACK = 30 PCS'], RM013PCS:['1 包 = 10 个','1 PACK = 10 PCS'], RM071PCS:['1 板 = 100 个','1 SHEET = 100 PCS'], PK014PCS:['1 箱 = 300 个','1 BOX = 300 PCS'], PK018PCS:['1 箱 = 300 个','1 BOX = 300 PCS'], RM054PACK:['1 包 = 3 个椰子','1 PACK = 3 coconuts'], RM017PACK:['1 大包 = 10 包','1 BIG PACK = 10 PACK'], SP008SET:['1 捆 = 4 包','1 BUNDLE = 4 PACK'] };
+const ncLine = i => { const o = !i.jj && NC_LINE[String(i.id || i.pid || '').slice(0, 5) + String(i.uom).toUpperCase()]; return o ? L1(...o) : ''; };
+const ncMode = m => m === 'me' ? ['月底盘点', 'Month-end count'] : ['每天盘点', 'Daily count'];
+const ncNm = i => esc(ncTidy(itemName(i))) + (itemSub(i) ? ` <span style="font-weight:400;font-size:15px">${esc(ncTidy(itemSub(i)))}</span>` : '');
+
+// ---- screens: count (the app opens here) → review → done → count. Wastage w1, w2, w3, wd from the small link.
+function ncTop(){ const a = $('#asbar'); return a && !a.hidden ? a.offsetHeight : 0; }
+function ncBox(h){ $('#app').innerHTML = `<div class="nc" style="top:${ncTop()}px">${h}</div>`; }
+const ncHead = (zh, en, right, back) => `<div class="nh"><button class="nb" onclick="${back || 'ncBack()'}" aria-label="Back">‹</button><div class="t"><h1>${L2(zh, en)}</h1></div>${right || ''}</div>`;
+function ncGo(scr, o){ if (scr !== 'review') NC.z = {}; Object.assign(NC, o || {}, { scr }); ncDraw(); }
+function ncHome(){ NC.scr = 'count'; NC.skip = {}; NC.sel = ''; const m = ncMeOn() ? 'month' : 'daily'; if (MODE === m && $('.nc')) ncDraw(); else setMode(m); }
+// called by render() and renderME(), also after a quiet refresh in the background
+function ncRender(){
+  if (NC.pin !== PIN) { NC = { scr:'count', mode:'day', sel:'', fresh:true, skip:{}, pin:PIN, done:null }; NW = null; NC_MEM = {}; }
+  if (NC.scr[0] === 'w' && $('.nc [data-w]')) return;   // wastage form open: a refresh must not touch what is being typed
+  if (MODE === 'daily' && ncMeOn()) return setMode('month');   // month-end opened while the daily list was on the screen
+  if (MODE === 'month' && !ncMeOn()) { DATA = null; return setMode('daily'); }   // month-end is over: back to the daily list
+  const m = MODE === 'month' ? 'me' : 'day'; if (NC.mode !== m) Object.assign(NC, { mode:m, scr:'count', sel:'', fresh:true, skip:{} });
+  ncDraw(); }
+function ncDraw(){ const keep = {}; ['ncList', 'ncBody'].forEach(k => { const e = document.getElementById(k); if (e) keep[k] = [e.scrollTop, e.dataset.s]; });
+  ({ count:ncCountS, review:ncReviewS, done:ncDoneS, w1:ncW1, w2:ncW2, w3:ncW3, wd:ncWd }[NC.scr] || ncCountS)();
+  Object.keys(keep).forEach(k => { const e = document.getElementById(k); if (e && e.dataset.s === keep[k][1]) e.scrollTop = keep[k][0]; });
+  if (NC.scr === 'count') ncShow(); }
+function ncOpen(key){ ncGo('count', { sel:key || '', fresh:true, skip:{} }); }
+
+const NC_KEYS = ['1','2','3','x','4','5','6','+','7','8','9','none','.','0','next'];
+function ncTabs(){ const h = tabsHtml(); return (h.match(/<button/g) || []).length > 1 ? h : ''; }   // Bar has only the count: no tab row
+function ncCountS(){
+  OPEN_ORD = openOrd();
+  const c = ncCheck(NC.mode), m = ncMode(NC.mode), kit = ncArea() === 'Kitchen', st = (MD && MD.me) || (DATA && DATA.me) || {};
+  const head = (n) => `<div class="nh ch">${menuBtn().replace('hmenu', 'nb')}<div class="t"><h1>${LANG === 'zh' ? m[0] : T(NC.mode === 'me' ? 'month' : 'daily')}</h1>${c.L.length ? `<div class="pg"><b>${n}</b> / ${c.L.length}</div>` : ''}</div><button class="nb sm" onclick="switchLang()">${T('other')}</button><button class="nb" onclick="manualRefresh(this)" aria-label="Refresh" style="font-size:0">${RF_SVG}</button>${c.L.length ? `<button class="np ${c.ready ? 'go' : ''}" onclick="ncGo('review')">${L1('保存', 'Save')}${c.ready ? `<small>${L1(c.ready + ' 样', c.ready + ' new')}</small>` : ''}</button>` : ''}</div>`;
+  const note = kit && NC.mode === 'day' && DATA ? `<div style="padding:14px 16px"><button class="np" style="width:100%" onclick="openNote()">📝 ${T('noteBtn')}</button></div>` : '';
+  if (!c.L.length) return ncBox(head(0) + ncTabs() + `<div class="nbody" id="ncBody"><div class="cd" style="text-align:center;font-size:18px">${L2('今天没有东西要点', 'Nothing to count today')}</div>${st.next ? `<div style="text-align:center;font-size:16px">${L1('下次月底盘点', 'Next month-end count')}: ${esc(st.next.slice(8, 10) + '/' + st.next.slice(5, 7))}</div>` : ''}</div>`);
+  if (!c.L.some(x => x.key === NC.sel)) { NC.sel = (c.left[0] || c.L[0]).key; NC.fresh = true; }
+  const rooms = new Set(c.L.map(x => x.loc)).size > 1;
+  const rows = c.L.map((x, k) => (rooms && (k === 0 || c.L[k-1].loc !== x.loc) ? (() => { const a = c.L.filter(y => y.loc === x.loc); return `<div class="gh"><span>${esc(L1(...ncRoom(x.loc)))} <small>${esc(LANG === 'zh' ? ncRoom(x.loc)[1] : ncRoom(x.loc)[0])}</small></span><span>${a.filter(y => c.v[y.key]).length} / ${a.length}</span></div>`; })() : '') + ncRow(x, c)).join('') + note;
+  if ($('.nc .nkeys') && $('.nc #ncList') && $('#ncList').dataset.s === NC.mode + LANG) { $('.nc .nh').outerHTML = head(c.n); $('#ncList').innerHTML = rows; }   // the number pad itself is never rebuilt, so fast taps are not lost
+  else ncBox(head(c.n) + ncTabs() + `<div class="nlist" id="ncList" data-s="${NC.mode + LANG}">${rows}</div><div class="nkeys">${NC_KEYS.map(k => `<button class="${k === 'next' ? 'go' : 'x+none'.includes(k) ? 'f' + (k === 'none' ? ' s' : '') : ''}" onclick="ncTap('${k}')" aria-label="${{ x:'Delete', '+':'Add another', none:'None left, zero', next:'Next', '.':'Point' }[k] || k}">${{ x:'⌫', none:L1('没有 0', 'None 0'), next:L1('下一个 Next', 'Next 下一个') }[k] || k}</button>`).join('')}</div>`); }
+function ncRow(x, c){
+  const i = x.i, on = x.key === NC.sel, v = c.v[x.key], t = c.d.v[x.key], u = ncU(i.uom), sub = ncTidy(itemSub(i)), hint = ncLine(i);
+  const q = on && t !== undefined && t !== '' ? t : v ? v.n : '', len = String(q).length;
+  const tk = NC.mode === 'day' ? tickOf(i.id, i.at, false, i.so, i.jj) : '';
+  return `<div class="ln ${v ? 'has' : ''} ${on ? 'sel' : ''}" role="button" data-k="${esc(x.key)}" onclick="ncPick('${esc(x.key)}')"><div class="x"><b>${esc(ncTidy(itemName(i)))}${tk && tk !== 'cnt' ? tickHtml(tk, i.id) : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${on && hint ? `<div class="h">${esc(hint)}</div>` : ''}${on && i.photo ? `<button class="ph" onclick="event.stopPropagation();${NC.mode === 'me' ? 'showPhotoME' : 'showPhoto'}(${i.row})">📷 ${T('photo')}</button>` : ''}</div>
+    <div class="q ${len > 9 ? 'xl' : len > 6 ? 'l' : ''}">${esc(q)}</div><div class="u${u[0].length > 6 ? ' lg' : ''}">${esc(u[0])}${u[1] && u[1] !== u[0] ? `<small>${esc(u[1])}</small>` : ''}</div></div>`; }
+function ncShow(){ const l = $('#ncList'), e = l && l.querySelector('.sel'); if (!e) return; const a = e.offsetTop, b = a + e.offsetHeight, k = NC.mode + NC.sel; if (NC.shown === k && a >= l.scrollTop && b <= l.scrollTop + l.clientHeight) return; NC.shown = k;
+  if (a < l.scrollTop + 50 || b > l.scrollTop + l.clientHeight - 70) l.scrollTop = Math.max(0, a - 102); }
+function ncPick(key){ NC.sel = key; NC.fresh = true; delete NC.skip[key]; ncDraw(); }
+function ncPut(t){ const d = ncD(NC.mode); if (t === '') delete d.v[NC.sel]; else d.v[NC.sel] = t; NC.fresh = false; ncKeep(NC.mode); ncDraw(); }
+function ncTap(k){
+  const d = ncD(NC.mode), c = d.v[NC.sel] === undefined ? '' : String(d.v[NC.sel]);
+  if (k === 'none') { ncPut('0'); return ncNext(); }
+  if (k === 'next') return ncNext();
+  if (k === 'x') return ncPut(NC.fresh ? '' : c.slice(0, -1));
+  if (k === '+') { const s = ncCheck(NC.mode).v[NC.sel], now = c !== '' ? c : s ? String(s.n) : ''; return ncPut(now === '' || now.endsWith('+') ? now : now + '+'); }   // also works on a saved number: 10 → 10+
+  const b = NC.fresh ? '' : c, p = b.split('+').pop();
+  if (k === '.') return ncPut(p.includes('.') ? b : b + (p === '' ? '0.' : '.'));
+  if (p.length >= 7) return; ncPut(p === '0' ? b.slice(0, -1) + k : b + k); }
+function ncNext(){
+  const c = ncCheck(NC.mode), L = c.L, p = L.findIndex(x => x.key === NC.sel); if (!c.v[NC.sel]) NC.skip[NC.sel] = 1;   // Next on an empty box = leave it empty for now, it is listed at the end
+  const n = L.slice(p + 1).concat(L.slice(0, p)).find(x => !c.v[x.key] && !NC.skip[x.key]); if (!n) return ncGo('review');
+  if (n.loc !== L[p].loc) ncToast(L1('下一个地方：', 'Next place: ') + L1(...ncRoom(n.loc)));
+  ncGo('count', { sel:n.key, fresh:true }); }
+
+function ncReviewS(){
+  const m = NC.mode, c = ncCheck(m), rooms = m === 'me' && new Set(c.L.map(x => x.loc)).size > 1, w = x => rooms ? `<small>${esc(L1(...ncRoom(x.loc)))}</small>` : '', Z = NC.z || {}, low = c.L.filter(x => !c.v[x.key] || (Z[x.key] && c.v[x.key].n === 0));
+  ncBox(ncHead('检查一次', 'Check once, then save', `<b style="font-size:18px">${c.n} / ${c.L.length}</b>`) + `<div class="nbody" id="ncBody" data-s="review">
+    ${c.odd.length ? `<h2>${L1('跟上次差很多，对吗？', 'Far from last time, is it right?')}</h2>` : ''}${c.odd.map((o, k) => `<div class="cd"><div class="rr"><div><b>${ncNm(o.x.i)}</b>${w(o.x)}</div><div class="n"><b>${o.q} ${esc(ncU(o.x.i.uom).filter(Boolean).join(' '))}</b><small>${L1('上次', 'Last')} ${esc(o.last)}</small></div></div>
+      <div class="two"><button onclick="ncOpen('${esc(o.x.key)}')">${L1('再点一次', 'Count again')}</button><button class="y" onclick="ncOk(${k})">${L1('对', 'It is right')}</button></div></div>`).join('')}
+    ${low.length ? `<h2>${L1('还没点', 'Not counted')} · ${c.left.length}</h2>` : ''}${low.map(x => { const z = !!c.v[x.key]; return `<div class="lf ${z ? 'z' : ''}" data-k="${esc(x.key)}"><button class="a" onclick="ncOpen('${esc(x.key)}')"><b>${ncNm(x.i)}</b>${w(x)}</button><button class="o" onclick="ncZero('${esc(x.key)}')">${z ? '0 ✓' : L1('没有 0', 'None 0')}</button></div>`; }).join('')}
+    ${!low.length && !c.odd.length ? `<div style="text-align:center;font-size:20px;font-weight:700;color:#1f5f3c;padding:30px 0">${L1('全部点好了', 'All counted')}</div>` : ''}</div>
+    <div class="nfoot"><button class="pri ${c.odd.length || !c.ready ? 'off' : ''}" onclick="ncSave()">${c.odd.length ? L1('先看上面', 'Check the ones above first') : !c.ready ? L1('没有新的数字', 'Nothing new to save') : c.left.length ? L1(`保存，${c.left.length} 样没点`, `Save, ${c.left.length} not counted`) : L1('保存 Save', 'Save 保存')}</button></div>`); }
+// "None 0" on the check: one tap = 0, tap again = not counted. The row stays where it is, so a second tap never lands on another item
+function ncZero(key){ const d = ncD(NC.mode), e = () => [...document.querySelectorAll('#ncBody .lf')].find(x => x.dataset.k === key), a = e() ? e().getBoundingClientRect().top : 0;
+  NC.z = NC.z || {}; if (NC.z[key]) { delete NC.z[key]; delete d.v[key]; } else { NC.z[key] = 1; d.v[key] = '0'; } ncKeep(NC.mode); ncDraw();
+  if (e()) $('#ncBody').scrollTop += e().getBoundingClientRect().top - a; }
+function ncOk(k){ const c = ncCheck(NC.mode), o = c.odd[k]; if (!o) return; c.d.ok[o.x.key] = o.q; ncKeep(NC.mode); ncDraw(); }
+
+// ---- save: the same way as before (kept on the phone and sent again until the server has it)
+function ncSave(){
+  const m = NC.mode, c = ncCheck(m), d = c.d; if (c.odd.length || !c.ready) return;
+  const changes = [], now = Date.now();
+  c.L.forEach(x => { const v = c.v[x.key], i = x.i; if (!v || !v.draft) return; changes.push(m === 'me' ? { row:i.row, pid:i.pid, qty:String(v.n) } : { row:i.row, id:i.id, qty:String(v.n), at:now });
+    i.qty = v.n; i.counted = true; if (m === 'me') i.last = ''; else i.at = hhmm(); d.last[x.key] = d.v[x.key]; delete d.v[x.key]; }); ncKeep(m);
+  const pk = m === 'me' ? 'xym_me_pending' : 'xym_pending';
+  store.set(pk, JSON.stringify(JSON.parse(store.get(pk) || '[]').concat(changes)));
+  if (m === 'me') remember('me', MD);
+  ncGo('done', { done:{ m, n:c.n, all:c.L.length } }); if (m === 'me') flushME(); else flush(); }
+// after every try to send: ok → forget the spare copy; item list changed on the server → put the numbers back in the boxes, nothing has to be typed again
+function ncSync(m, back){ if (!PIN || !ncUser()) return; const d = ncD(m);
+  if (back) { d.v = Object.assign({}, d.last, d.v); d.last = {}; d.ok = {}; ncKeep(m); if (NC.scr === 'done') NC.scr = 'count'; return; }
+  if ((store.get(m === 'me' ? 'xym_me_pending' : 'xym_pending') || '[]') === '[]') { d.last = {}; ncKeep(m); }
+  if (NC.scr === 'done' && $('.nc') && (MODE === 'daily' || MODE === 'month')) ncDraw(); }
+function ncDoneS(){ const o = NC.done || { m:NC.mode, n:0, all:0 }, wait = (store.get(o.m === 'me' ? 'xym_me_pending' : 'xym_pending') || '[]') !== '[]';
+  ncBox(`<div class="nbody"><div class="okk"><div class="c">✓</div><h1>${L1('已保存', 'Saved')} ${o.n} / ${o.all}</h1><p>${L1(...ncMode(o.m))}</p><p style="color:${wait ? '#a65f00' : '#1f5f3c'};font-weight:700">${wait ? L1('正在发送，先不要登出', 'Sending, do not log out yet') : L1('已发送 ✓', 'Sent ✓')}</p></div>
+    <button class="pri" onclick="ncHome()">${o.n < o.all ? L1(`继续点，还有 ${o.all - o.n} 样`, `Continue, ${o.all - o.n} left`) : L1('好了', 'Done')}</button></div>`); }
+// ‹ and the phone's Back button
+function ncBack(){ const s = NC.scr; if (s === 'count') return false;
+  if (s === 'w3') ncGo('w2'); else if (s === 'w2') { NW.q = NW.dish ? 'dish' : NW.q; ncGo('w1'); } else if (s === 'w1' && NW && NW.q) { NW.q = ''; ncGo('w1'); } else ncHome();
+  return true; }
+document.addEventListener('keydown', e => { if (!$('.nc .nkeys') || NC.scr !== 'count' || document.querySelector('.modal.show') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;   // a real keyboard works too
+  const k = /^[0-9.+]$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'x' : e.key === 'Enter' ? 'next' : ''; if (k) { e.preventDefault(); ncTap(k); } });
+
+// ---------- Thrown away 报废 (Kitchen): what → how much → why + photo. Saved with the same saveWaste as the old form. ----------
+const NW_TOP = ['Pan Mee', 'Pork Slices (SP)', 'Sayur Manis', 'Local Choy Sum', 'Bean Sprout', 'Fishball', 'Crispy Fuchuk', 'Egg', 'Wonton'];   // ESTIMATE: first choice of Claude, change after real records
+async function ncWaste(){
+  if (MODE !== 'daily' && MODE !== 'month') { NC.scr = 'count'; MODE = ncMeOn() ? 'month' : 'daily'; MODE_SET = MODE; }   // opened from Deliveries or Stock
+  NW = { q:'', item:'', qty:'', dish:'', noodle:'', extra:false, parts:[], noodleOn:true, reason:'', note:'', photo:'', key:Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+  if (!WM) { ncBox(ncHead('报废', 'Thrown away', '', 'ncHome()') + `<div class="empty">${T('loading')}</div>`); const pin = PIN;
+    try { await wsMenu(); } catch(e){ if (PIN === pin) { toast(T('noConn')); ncHome(); } return; } if (PIN !== pin || (MODE !== 'daily' && MODE !== 'month')) return; }
+  ncGo('w1'); }
+const nwN = x => { const z = ncTidy(x.zh), e = ncTidy(x.item).replace(/ \(SP\)$/, ''); return z ? L2(esc(z), esc(e)) : esc(e); };
+function ncW1(){
+  const it = n => WM.items.find(x => x.item === n); let b;
+  if (NW.q === 'all') b = [...WM.items].filter(x => x.item !== 'Water').sort((a, c) => (c.noodle ? 1 : 0) - (a.noodle ? 1 : 0) || String(a.zh || a.item).localeCompare(String(c.zh || c.item), 'zh-Hans-CN-u-co-pinyin')).map(x => `<button onclick="nwItem(${WM.items.indexOf(x)})">${nwN(x)}</button>`).join('');
+  else if (NW.q === 'dish') { const cat = [...new Set(WM.dishes.map(d => d.cat))]; b = cat.map(k => `<h2>${esc(k)}</h2>` + WM.dishes.filter(d => d.cat === k).map(d => `<button class="opt" onclick="nwDish('${esc(d.code)}')">${esc(d.name)}</button>`).join('')).join(''); }
+  else b = NW_TOP.map(it).filter(Boolean).map(x => `<button onclick="nwItem(${WM.items.indexOf(x)})">${nwN(x)}</button>`).join('') + `<button onclick="NW.q='all';ncGo('w1')">${L2('其他', 'Something else')}</button>`;
+  ncBox(ncHead('丢了什么？', 'What was thrown away?', '<b>1 / 3</b>') + `<div class="nbody" data-w="1" id="ncBody" data-s="w1${NW.q}">${NW.q === 'dish' ? b : `<div class="tl">${b}</div>`}</div>` + (NW.q ? '' : `<div class="nfoot"><button class="sec" onclick="NW.q='dish';ncGo('w1')">${L1('整碗丢掉 A whole bowl', 'A whole bowl 整碗丢掉')}</button></div>`)); }
+function nwItem(k){ NW.item = WM.items[k].item; NW.dish = ''; NW.qty = ''; ncGo('w2'); }
+function nwDish(c){ const d = wsDish(c), ch = wsChoices(d); NW.dish = c; NW.item = ''; NW.noodle = ch[0] ? ch[0].choice : ''; NW.noodleOn = ch.length > 0; NW.extra = false; NW.parts = d.lines.map(l => l.item); ncGo('w2'); }
+const nwPan = d => { const c = wsChoices(d).find(x => x.choice === NW.noodle); return !!(c && c.parts.some(p => p.item === 'Pan Mee')); };
+function ncW2(){
+  const keep = '<b>2 / 3</b>';
+  if (NW.dish) { const d = wsDish(NW.dish), ch = wsChoices(d), has = (NW.noodleOn && ch.length) || NW.parts.length;
+    ncBox(ncHead('丢了哪些？', 'Which parts?', keep) + `<div class="nbody" data-w="1" id="ncBody" data-s="w2d"><h2>${esc(d.name)}</h2><div style="font-size:15px;color:#57544d">${L1('没丢的就点掉', 'Tap off what was not thrown away')}</div>
+      ${ch.length ? `<button class="opt ${NW.noodleOn ? 'on' : ''}" onclick="NW.noodleOn=!NW.noodleOn;ncDraw()">${NW.noodleOn ? '✓ ' : ''}${L1('面', 'Noodle')}</button>${NW.noodleOn ? `<select style="height:50px;font-size:17px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;color:#1d1d1b;padding:0 10px" onchange="NW.noodle=this.value;if(!nwPan(wsDish(NW.dish)))NW.extra=false;ncDraw()">${ch.map(c => `<option ${c.choice === NW.noodle ? 'selected' : ''}>${esc(c.choice)}</option>`).join('')}</select>${nwPan(d) ? `<button class="opt ${NW.extra ? 'on' : ''}" onclick="NW.extra=!NW.extra;ncDraw()">${NW.extra ? '✓ ' : ''}${L1('大碗（加面）', 'Large (extra noodle)')}</button>` : ''}` : ''}` : ''}
+      ${d.lines.map((l, k) => { const on = NW.parts.includes(l.item), x = wsItem(l.item); return `<button class="opt ${on ? 'on' : ''}" onclick="nwPart(${k})"><span style="flex:1">${on ? '✓ ' : ''}${esc(L1(x.zh || x.item, x.item.replace(/ \(SP\)$/, '')))}</span><span style="font-weight:400">${wsAmt(x.uom, l.qty)}</span></button>`; }).join('')}</div>
+      <div class="nfoot"><button class="pri ${has ? 'rd' : 'off'}" onclick="nwNext()">${L1('下一步 Next', 'Next 下一步')}</button></div>`); return; }
+  const x = wsItem(NW.item), w = /^(KG|LTR|ML)$/i.test(x.uom), u = wsUnitIn(x.uom), pre = w ? [100, 200, 300, 500, 1000, 2000] : [1, 2, 3, 5, 10, 20];
+  ncBox(ncHead('丢了多少？', 'How much?', keep) + `<div class="nbody" data-w="1" id="ncBody" data-s="w2"><div style="text-align:center;font-size:30px;font-weight:700" class="nwt">${nwN(x)}</div>
+    <div class="am"><button onclick="nwAdd(${w ? -50 : -1})" aria-label="Less">−</button><label><input id="nwq" inputmode="decimal" placeholder="0" value="${esc(NW.qty)}" oninput="NW.qty=this.value.trim().replace(',','.');nwPaint()"><span style="font-size:17px">${u}</span></label><button onclick="nwAdd(${w ? 50 : 1})" aria-label="More">+</button></div>
+    <div class="tl t3">${pre.map(p => `<button data-p="${p}" onclick="NW.qty='${p}';nwPaint(1)">${w && p >= 1000 ? p / 1000 + (u === 'g' ? ' kg' : ' L') : p + ' ' + u}</button>`).join('')}</div></div>
+    <div class="nfoot"><button class="pri rd" id="nwgo" onclick="nwNext()">${L1('下一步 Next', 'Next 下一步')}</button></div>`); nwPaint(); }
+function nwPaint(set){ if (set) $('#nwq').value = NW.qty; document.querySelectorAll('.nc [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === String(NW.qty))); $('#nwgo').className = 'pri ' + (Number(NW.qty) > 0 ? 'rd' : 'off'); }
+function nwAdd(n){ NW.qty = String(Math.max(0, ncR((Number(NW.qty) || 0) + n))); nwPaint(1); }
+function nwPart(k){ const n = wsDish(NW.dish).lines[k].item; NW.parts = NW.parts.includes(n) ? NW.parts.filter(x => x !== n) : NW.parts.concat(n); ncDraw(); }
+function nwNext(){ if (NW.dish ? !((NW.noodleOn && NW.noodle) || NW.parts.length) : !(Number(NW.qty) > 0)) return toast(NW.dish ? L1('请选丢了什么', 'Pick what was thrown away') : L1('请填数量', 'Type the amount')); ncGo('w3'); }
+function nwWhat(){ if (NW.dish) return esc(wsDish(NW.dish).name); const x = wsItem(NW.item); return `${esc(L1(x.zh || x.item, x.item.replace(/ \(SP\)$/, '')))} · ${esc(NW.qty)} ${wsUnitIn(x.uom)}`; }
+function ncW3(){ const ok = NW.reason && NW.photo;
+  ncBox(ncHead('为什么？', 'Why?', '<b>3 / 3</b>') + `<div class="nbody" data-w="1" id="ncBody" data-s="w3"><div style="text-align:center;font-size:20px;font-weight:700">${nwWhat()}</div>
+    <div class="tl">${WS_REASONS.map(r => `<button class="${NW.reason === r[0] ? 'on' : ''}" style="min-height:70px" onclick="NW.reason='${r[0]}';ncDraw()">${L2(r[0], r[1])}</button>`).join('')}</div>
+    <label class="cam ${NW.photo ? 'on' : ''}">${NW.photo ? `<img src="${NW.photo}" alt="">` : ''}📷 ${NW.photo ? L1('重拍', 'Take again') : L1('拍照 Take a photo', 'Take a photo 拍照')}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="nwPhoto(this)"></label>
+    <input value="${esc(NW.note)}" oninput="NW.note=this.value" placeholder="${L1('备注（可不填）', 'Note (optional)')}" style="font-size:17px;padding:12px;border:1px solid #cfc9bd;border-radius:12px;background:#fff;color:#1d1d1b"></div>
+    <div class="nfoot"><button class="pri ${ok ? 'rd' : 'off'}" id="nwsv" onclick="nwSave()">${!NW.reason ? L1('先选原因', 'Pick a reason first') : !NW.photo ? L1('先拍照', 'Take a photo first') : L1('保存 Save', 'Save 保存')}</button></div>`); }
+function nwPhoto(inp){ const f = inp.files && inp.files[0]; if (!f) return; const me = NW, rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onerror = () => toast(T('photoFail')); im.onload = () => { const sc = Math.min(1, 1280 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+    cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); me.photo = cv.toDataURL('image/jpeg', 0.75); if (NW === me && NC.scr === 'w3') ncDraw(); }; im.src = rd.result; }; rd.readAsDataURL(f); }
+async function nwSave(){ if (!NW.reason || !NW.photo || NW.busy) return; const me = NW, d = NW.dish && wsDish(NW.dish);
+  const rec = { key:NW.key, at:'', reason:NW.reason, note:NW.note.trim(), photo:NW.photo };   // no time sent = the server writes the time now
+  if (d) Object.assign(rec, { code:d.code, noodle:wsChoices(d).length ? NW.noodle : '', noodleOn:NW.noodleOn, extra:NW.noodleOn && NW.extra, parts:NW.parts.slice() }); else rec.single = { item:NW.item, qty:Number(NW.qty) };
+  me.busy = true; const b = $('#nwsv'); b.textContent = T('saving'); b.classList.add('off');
+  try { await call('saveWaste', PIN, rec); me.busy = false; if (NW === me) ncGo('wd'); }
+  catch(e){ me.busy = false; if (NW === me && NC.scr === 'w3') { ncDraw(); toast(T('notSaved') + ' ' + String(e.message || e)); } } }
+function ncWd(){ ncBox(`<div class="nbody" data-w="1"><div class="okk"><div class="c">✓</div><h1>${L1('已保存', 'Saved')}</h1><p>${nwWhat()}</p></div><button class="sec" onclick="ncWaste()">${L1('还有别的', 'Another one')}</button><button class="pri" onclick="ncHome()">${L1('好了', 'Done')}</button></div>`); }
+
 
 PIN = store.get('xym_pin'); asBar();
 if (new URLSearchParams(location.search).get('go') === 'deliv') { MODE_SET = 'deliv'; try { history.replaceState(null, '', location.pathname); } catch(e){} }   // opened from a delivery notification
