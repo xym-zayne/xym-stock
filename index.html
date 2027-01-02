@@ -332,7 +332,7 @@ function whoKey(u){ u = u || {}; return u.role === 'Owner' ? 'Owner' : u.role ==
 function T(k, ...a){ const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; }
 function areaName(a){ return LANG==='zh' ? (AREA_ZH[a] || a) : a; }
 function itemName(i){ return LANG==='zh' && i.zh ? i.zh : i.name; }
-const uBoth = u => { const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
+const uBoth = u => { if (ncUser()) return ncU(u)[0]; const z = LANG === 'zh' && (typeof UNIT_ZH !== 'undefined') && UNIT_ZH[String(u || '').toLowerCase()]; return z || (u || ''); };   // English mode: TIN · 中文: 罐 (no mixing)
 const zhUnits = s => String(s || '').replace(/[A-Za-z]+/g, w => (typeof UNIT_ZH !== 'undefined' && UNIT_ZH[w.toLowerCase()]) || w);
 const isViewer = () => { const u = curUser(); return u.role === 'Viewer'; };
 // View-only account: plain list – name on the left, number + unit on the right in big letters (no description)
@@ -2070,7 +2070,7 @@ const isNdl = id => { const i = DV && DV.items ? DV.items.find(y => y.id === id)
 const skipNoodle = i => noNoodleDay() && (i.grp === 'Noodle' || i.sg === 'Noodle');
 const pageOf = i => grpOf(i) === 'Noodle' ? 'Noodle' : 'Jinjang';
 let ADDG = 'Jinjang';   // + Add item on the Jinjang page: into Jinjang-made or Bought-in
-const uName = u => LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
+const uName = u => ncUser() ? ncU(u)[0] : LANG === 'zh' ? (UNIT_ZH[String(u).toLowerCase()] || u) : u;
 const isBoss = () => curUser().role === 'Owner' && !store.get('xym_owner');
 const stockNeed = i => i.qty === '' ? 0 : needQty(i.qty, i, true);
 async function loadStock(){
@@ -2371,13 +2371,13 @@ function ncCheck(mode){
 
 // ---- names
 function ncToast(t){ const e = $('#toast'); e.classList.add('up'); toast(t); setTimeout(() => e.classList.remove('up'), 2000); }   // near the top, so it does not cover the number pad
-// No description text on the count screens (Zayne 3 Jan 2027, text stays in the sheet). Where the description was the only thing telling how to count, the unit says it. Key = item + unit in the sheet, so a changed unit falls back to the normal word.
-const NC_UNIT = { 'RM035PCS':['小包','SACHET'], 'RM013PCS':['茶包','TEA BAG'], 'RM017PACK':['小包','SMALL PACK'], 'RM071PCS':['粒','PCS'], 'RM056PCS':['条','PCS'], 'RM054PACK':['份','SET'], 'RM069CTN':['盒','BOX'] };
-// counted in KG but it comes in a box, bag or bottle: one short line on the chosen item, or 2 bags could be typed as 2 kg
-const NC_KG = { RM004:['箱','box','= 10'], RM021:['包','pack','≈ 5.5'], RM078:['包','bag','= 20'], RM080:['瓶','bottle','= 4'], RM084:['箱','carton','= 6'], RM098:['袋','sack','= 50'] };
-const ncId = i => String(i.id || i.pid || '').slice(0, 5), ncKg = i => { const k = !i.jj && String(i.uom).toUpperCase() === 'KG' && NC_KG[ncId(i)]; return k ? L1(`1 ${k[0]} ${k[2]} 公斤`, `1 ${k[1]} ${k[2]} kg`) : ''; };
-const ncUi = i => { const o = !(i.jj && ncId(i) === 'RM054') && NC_UNIT[ncId(i) + String(i.uom).toUpperCase()] || (/^set$/i.test(i.uom) ? ['套', 'SET'] : 0); return o ? (LANG === 'zh' ? o : [o[1], '']) : ncU(i.uom); };
-const ncU = u => { const z = UNIT_ZH[String(u || '').toLowerCase()]; return LANG === 'zh' && z ? [z, String(u).toUpperCase()] : [String(u || '').toUpperCase(), '']; };
+// Staff screens: 9 units only, one Chinese word and one easy English word each (Zayne 3 Jan 2027). Only the word changes, never what one count means; the sheet, orders and prices keep their own unit.
+const NC_U9 = {}; [['公斤','KG','kg'], ['包','PACK','pack bag pkt sachet'], ['箱','BOX','ctn carton box'], ['瓶','BOTTLE','btl bottle jar bottle_(750_ml)'], ['罐','TIN','tin can'], ['桶','TONG','tong cylinder'], ['捆','BUNDLE','bundle set'], ['个','PCS','pcs roll pot'], ['托','TRAY','tray']].forEach(([z, e, l]) => l.split(' ').forEach(u => { NC_U9[u.replace(/_/g, ' ')] = [z, e]; }));
+const ncU = u => { const o = NC_U9[String(u || '').trim().toLowerCase()]; return !o ? [String(u || '').toUpperCase(), ''] : LANG === 'zh' ? o : [o[1], '']; };
+// No description text on the count screens (Zayne 3 Jan 2027, text stays in the sheet). One short line on the chosen item, only where the item could be counted in the wrong size. Key = item + unit in the sheet: if the unit changes, the line goes away.
+const NC_LINE = { RM004KG:['1 箱 = 10 公斤','1 BOX = 10 KG'], RM021KG:['1 包 ≈ 5.5 公斤','1 PACK ≈ 5.5 KG'], RM078KG:['1 包 = 20 公斤','1 PACK = 20 KG'], RM080KG:['1 瓶 = 4 公斤','1 BOTTLE = 4 KG'], RM084KG:['1 箱 = 6 公斤','1 BOX = 6 KG'], RM098KG:['1 包 = 50 公斤','1 PACK = 50 KG'],
+  RM035PCS:['1 包 = 30 个','1 PACK = 30 PCS'], RM013PCS:['1 包 = 10 个','1 PACK = 10 PCS'], RM071PCS:['1 板 = 100 个','1 SHEET = 100 PCS'], PK014PCS:['1 箱 = 300 个','1 BOX = 300 PCS'], PK018PCS:['1 箱 = 300 个','1 BOX = 300 PCS'], RM054PACK:['1 包 = 3 个椰子','1 PACK = 3 coconuts'], RM017PACK:['1 大包 = 10 包','1 BIG PACK = 10 PACK'], SP008SET:['1 捆 = 4 包','1 BUNDLE = 4 PACK'] };
+const ncLine = i => { const o = !i.jj && NC_LINE[String(i.id || i.pid || '').slice(0, 5) + String(i.uom).toUpperCase()]; return o ? L1(...o) : ''; };
 const ncMode = m => m === 'me' ? ['月底盘点', 'Month-end count'] : ['每天盘点', 'Daily count'];
 const ncNm = i => esc(ncTidy(itemName(i))) + (itemSub(i) ? ` <span style="font-weight:400;font-size:15px">${esc(ncTidy(itemSub(i)))}</span>` : '');
 
@@ -2415,7 +2415,7 @@ function ncCountS(){
   if ($('.nc .nkeys') && $('.nc #ncList') && $('#ncList').dataset.s === NC.mode + LANG) { $('.nc .nh').outerHTML = head(c.n); $('#ncList').innerHTML = rows; }   // the number pad itself is never rebuilt, so fast taps are not lost
   else ncBox(head(c.n) + ncTabs() + `<div class="nlist" id="ncList" data-s="${NC.mode + LANG}">${rows}</div><div class="nkeys">${NC_KEYS.map(k => `<button class="${k === 'next' ? 'go' : 'x+none'.includes(k) ? 'f' + (k === 'none' ? ' s' : '') : ''}" onclick="ncTap('${k}')" aria-label="${{ x:'Delete', '+':'Add another', none:'None left, zero', next:'Next', '.':'Point' }[k] || k}">${{ x:'⌫', none:L1('没有 0', 'None 0'), next:L1('下一个 Next', 'Next 下一个') }[k] || k}</button>`).join('')}</div>`); }
 function ncRow(x, c){
-  const i = x.i, on = x.key === NC.sel, v = c.v[x.key], t = c.d.v[x.key], u = ncUi(i), sub = ncTidy(itemSub(i)), hint = ncKg(i);
+  const i = x.i, on = x.key === NC.sel, v = c.v[x.key], t = c.d.v[x.key], u = ncU(i.uom), sub = ncTidy(itemSub(i)), hint = ncLine(i);
   const q = on && t !== undefined && t !== '' ? t : v ? v.n : '', len = String(q).length;
   const tk = NC.mode === 'day' ? tickOf(i.id, i.at, false, i.so, i.jj) : '';
   return `<div class="ln ${v ? 'has' : ''} ${on ? 'sel' : ''}" role="button" data-k="${esc(x.key)}" onclick="ncPick('${esc(x.key)}')"><div class="x"><b>${esc(ncTidy(itemName(i)))}${tk && tk !== 'cnt' ? tickHtml(tk, i.id) : ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${on && hint ? `<div class="h">${esc(hint)}</div>` : ''}${on && i.photo ? `<button class="ph" onclick="event.stopPropagation();${NC.mode === 'me' ? 'showPhotoME' : 'showPhoto'}(${i.row})">📷 ${T('photo')}</button>` : ''}</div>
@@ -2442,7 +2442,7 @@ function ncNext(){
 function ncReviewS(){
   const m = NC.mode, c = ncCheck(m), rooms = m === 'me' && new Set(c.L.map(x => x.loc)).size > 1, w = x => rooms ? `<small>${esc(L1(...ncRoom(x.loc)))}</small>` : '', Z = NC.z || {}, low = c.L.filter(x => !c.v[x.key] || (Z[x.key] && c.v[x.key].n === 0));
   ncBox(ncHead('检查一次', 'Check once, then save', `<b style="font-size:18px">${c.n} / ${c.L.length}</b>`) + `<div class="nbody" id="ncBody" data-s="review">
-    ${c.odd.length ? `<h2>${L1('跟上次差很多，对吗？', 'Far from last time, is it right?')}</h2>` : ''}${c.odd.map((o, k) => `<div class="cd"><div class="rr"><div><b>${ncNm(o.x.i)}</b>${w(o.x)}</div><div class="n"><b>${o.q} ${esc(ncUi(o.x.i).filter(Boolean).join(' '))}</b><small>${L1('上次', 'Last')} ${esc(o.last)}</small></div></div>
+    ${c.odd.length ? `<h2>${L1('跟上次差很多，对吗？', 'Far from last time, is it right?')}</h2>` : ''}${c.odd.map((o, k) => `<div class="cd"><div class="rr"><div><b>${ncNm(o.x.i)}</b>${w(o.x)}</div><div class="n"><b>${o.q} ${esc(ncU(o.x.i.uom).filter(Boolean).join(' '))}</b><small>${L1('上次', 'Last')} ${esc(o.last)}</small></div></div>
       <div class="two"><button onclick="ncOpen('${esc(o.x.key)}')">${L1('再点一次', 'Count again')}</button><button class="y" onclick="ncOk(${k})">${L1('对', 'It is right')}</button></div></div>`).join('')}
     ${low.length ? `<h2>${L1('还没点', 'Not counted')} · ${c.left.length}</h2>` : ''}${low.map(x => { const z = !!c.v[x.key]; return `<div class="lf ${z ? 'z' : ''}" data-k="${esc(x.key)}"><button class="a" onclick="ncOpen('${esc(x.key)}')"><b>${ncNm(x.i)}</b>${w(x)}</button><button class="o" onclick="ncZero('${esc(x.key)}')">${z ? '0 ✓' : L1('没有 0', 'None 0')}</button></div>`; }).join('')}
     ${!low.length && !c.odd.length ? `<div style="text-align:center;font-size:20px;font-weight:700;color:#1f5f3c;padding:30px 0">${L1('全部点好了', 'All counted')}</div>` : ''}</div>
